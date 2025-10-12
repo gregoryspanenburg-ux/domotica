@@ -1,6 +1,6 @@
 import {AppSideBar} from "@/components/sidebar/AppSideBar.tsx";
 import {SidebarProvider} from "@/components/ui/sidebar.tsx";
-import {AppHeader} from "@/components/AppHeader.tsx";
+import {AppHeader} from "@/components/sidebar/AppHeader.tsx";
 import {Route, Routes} from "react-router";
 
 interface dashboardProps{

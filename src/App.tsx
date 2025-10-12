@@ -5,7 +5,7 @@ import {Dashboard} from "@/pages/Dashboard.tsx";
 
 function App() {
     return (
-        <ThemeProvider defaultTheme="light">
+        <ThemeProvider defaultTheme="light" storageKey="vite-uit-theme">
             <BrowserRouter>
                 <Routes>
                     <Route path="/login" element={<Login/>} />

@@ -49,22 +49,21 @@ html, body {
 :root {
     --radius: 0.625rem;
 
-    /* Light Mode */
-    --background: #F5F5F5; /* licht neutraal */
-    --foreground: #1C1C1C; /* donkergrijs */
+    --background: #F5F5F5;
+    --foreground: #1C1C1C;
     --card: #FFFFFF;
     --card-foreground: #1C1C1C;
     --popover: #FFFFFF;
     --popover-foreground: #1C1C1C;
-    --primary: #4A90E2; /* helder blauw */
+    --primary: #4A90E2;
     --primary-foreground: #FFFFFF;
-    --secondary: #50E3C2; /* zacht groen */
+    --secondary: #50E3C2;
     --secondary-foreground: #1C1C1C;
     --muted: #E0E0E0;
     --muted-foreground: #1C1C1C;
     --accent: #4A90E2;
     --accent-foreground: #FFFFFF;
-    --destructive: #FF6B6B; /* rood voor alert */
+    --destructive: #FF6B6B;
     --border: #D1D1D1;
     --input: #FFFFFF;
     --ring: #4A90E2;
@@ -84,9 +83,8 @@ html, body {
 }
 
 .dark {
-    /* Dark Mode */
-    --background: #1E1E2F; /* donkerblauw/grijs */
-    --foreground: #EAEAEA; /* lichtgrijs */
+    --background: #1E1E2F;
+    --foreground: #EAEAEA;
     --card: #2C2C3E;
     --card-foreground: #EAEAEA;
     --popover: #2C2C3E;

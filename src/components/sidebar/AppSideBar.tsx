@@ -8,6 +8,7 @@ import {
 import {SidebarItem} from "@/components/sidebar/SidebarItem.tsx";
 import {Clapperboard, DoorClosed, House, HouseWifi, LogOut, Settings2} from "lucide-react";
 import {useNavigate} from "react-router";
+import {DarkModeToggle} from "@/components/sidebar/DarkModeToggle.tsx";
 
 interface AppSideBarProps{
     floorUrl: string,
@@ -42,6 +43,18 @@ export function AppSideBar({floorUrl, roomsUrl, controlsUrl, scenesUrl}: AppSide
                             <SidebarItem title="Rooms" navigateTo={roomsUrl} icon={<DoorClosed />}/>
                             <SidebarItem title="Controls" navigateTo={controlsUrl} icon={<Settings2 />}/>
                             <SidebarItem title="Scenes" navigateTo={scenesUrl} icon={<Clapperboard />}/>
+                        </SidebarMenu>
+                    </SidebarContent>
+                </SidebarGroup>
+                <SidebarGroup>
+                    <SidebarGroupLabel>Utility</SidebarGroupLabel>
+                    <SidebarContent>
+                        <SidebarMenu>
+                            <SidebarMenuItem>
+                                <SidebarMenuButton asChild>
+                                    <DarkModeToggle/>
+                                </SidebarMenuButton>
+                            </SidebarMenuItem>
                         </SidebarMenu>
                     </SidebarContent>
                 </SidebarGroup>

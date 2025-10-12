@@ -1,4 +1,4 @@
-import { LoginForm } from "@/components/LoginForm.tsx"
+import { LoginForm } from "@/components/login/LoginForm.tsx"
 
 export default function Login() {
     return (

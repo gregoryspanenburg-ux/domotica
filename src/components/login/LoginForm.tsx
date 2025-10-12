@@ -1,11 +1,11 @@
-import { Button } from "@/components/ui/button"
+import { Button } from "@/components/ui/button.tsx"
 import {
     Card,
     CardContent,
     CardDescription,
     CardHeader,
     CardTitle,
-} from "@/components/ui/card"
+} from "@/components/ui/card.tsx"
 import {useNavigate} from "react-router";
 
 export function LoginForm(){
@@ -25,7 +25,7 @@ export function LoginForm(){
                     <Button className="w-full" type="button" onClick={ () => navigate("/user")}>
                         Login as User
                     </Button>
-                    <Button className="w-full" variant="outline" type="button" onClick={ () => navigate("/admin")}>
+                    <Button className="w-full bg-[var(--destructive)]" type="button" onClick={ () => navigate("/admin")}>
                         Login as Admin
                     </Button>
                     <p className="text-sm text-gray-500 text-center">No password required for demo</p>
