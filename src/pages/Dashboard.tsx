@@ -2,10 +2,7 @@ import {AppSideBar} from "@/components/sidebar/AppSideBar.tsx";
 import {SidebarProvider} from "@/components/ui/sidebar.tsx";
 import {AppHeader} from "@/components/sidebar/AppHeader.tsx";
 import {Route, Routes} from "react-router";
-
-interface dashboardProps{
-    isAdmin: boolean;
-}
+import { useUser } from "@/context/UserContext";
 
 const routes = {
     floor: "floors",
@@ -14,15 +11,18 @@ const routes = {
     scenes: "scenes",
 }
 
-export function Dashboard({isAdmin}: dashboardProps) {
+export function Dashboard() {
+    const { user } = useUser();
 
-    const prefix = isAdmin ? "/admin/" : "/user/";
+    if(!user){
+        return <p>No User logged in</p>
+    }
 
     return (
         <SidebarProvider>
-            <AppSideBar floorUrl={prefix + routes.floor} roomsUrl={prefix + routes.rooms} controlsUrl={prefix + routes.controls} scenesUrl={prefix + routes.scenes} />
+            <AppSideBar floorUrl={routes.floor} roomsUrl={routes.rooms} controlsUrl={routes.controls} scenesUrl={routes.scenes} />
             <div className="w-full flex flex-col">
-                <AppHeader title="Domotica - Admin"/>
+                <AppHeader title={`Domotica - ${user.name}`}/>
                 <main className="flex-1">
                     <Routes>
                         <Route path={routes.floor} element={<h1>FLOORS</h1>}/>

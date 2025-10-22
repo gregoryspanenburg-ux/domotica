@@ -39,10 +39,10 @@ export function AppSideBar({floorUrl, roomsUrl, controlsUrl, scenesUrl}: AppSide
                     <SidebarGroupLabel>House Overview</SidebarGroupLabel>
                     <SidebarContent>
                         <SidebarMenu>
-                            <SidebarItem title="Floors" navigateTo={floorUrl} icon={<House />}/>
-                            <SidebarItem title="Rooms" navigateTo={roomsUrl} icon={<DoorClosed />}/>
-                            <SidebarItem title="Controls" navigateTo={controlsUrl} icon={<Settings2 />}/>
-                            <SidebarItem title="Scenes" navigateTo={scenesUrl} icon={<Clapperboard />}/>
+                            <SidebarItem title="Floors" navigateTo={`/dashboard/${floorUrl}`} icon={<House />}/>
+                            <SidebarItem title="Rooms" navigateTo={`/dashboard/${roomsUrl}`} icon={<DoorClosed />}/>
+                            <SidebarItem title="Controls" navigateTo={`/dashboard/${controlsUrl}`} icon={<Settings2 />}/>
+                            <SidebarItem title="Scenes" navigateTo={`/dashboard/${scenesUrl}`} icon={<Clapperboard />}/>
                         </SidebarMenu>
                     </SidebarContent>
                 </SidebarGroup>
