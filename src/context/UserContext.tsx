@@ -24,6 +24,7 @@ export const UserProvider = ({ children }: {children: ReactNode}) => {
     return <UserContext.Provider value={value}>{children}</UserContext.Provider>;
 }
 
+// eslint-disable-next-line react-refresh/only-export-components
 export const useUser = () => {
     const context = useContext(UserContext);
     if (!context) {
