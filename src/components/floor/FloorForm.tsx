@@ -5,7 +5,6 @@ import {
     zodResolver
 } from "@hookform/resolvers/zod"
 import {
-    uuidv4,
     z
 } from "zod"
 
@@ -27,6 +26,7 @@ import {
 import type {Floor} from "@/model/Floor.ts";
 import {useAddFloor} from "@/hooks/useFloors.ts";
 import {LoadingScreen} from "@/components/LoadingScreen.tsx";
+import { v4 as uuidv4 } from 'uuid';
 
 interface FloorFormProps {
     showForm: (value: boolean) => void
@@ -34,8 +34,8 @@ interface FloorFormProps {
 
 const formSchema = z.object({
     floorName: z.string().min(1),
-    width: z.number().min(1).max(900),
-    height: z.number().min(1).max(900),
+    width: z.number().min(1).max(1000),
+    height: z.number().min(1).max(1000),
     x_position: z.number().min(0),
     y_position: z.number().min(0),
     description: z.string().optional(),

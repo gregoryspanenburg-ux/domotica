@@ -3,18 +3,18 @@
     {
       "id": "bd3acbef-8183-496e-9eb8-e82703a4a845",
       "name": "Ground Floor",
-      "width": 100,
-      "height": 100,
+      "width": 900,
+      "height": 900,
       "x": 0,
       "y": 0,
       "description": null
     },
     {
-      "id": "[object Object]",
+      "id": "da275950-7ab5-4fba-953d-da0016897cbf",
       "name": "Living Room",
-      "width": 250,
-      "height": 500,
-      "x": 0,
+      "width": 800,
+      "height": 900,
+      "x": 100,
       "y": 0,
       "description": ""
     }

@@ -2,6 +2,7 @@ import {useFloors} from "@/hooks/useFloors.ts";
 import {PlusCircle} from "lucide-react";
 import {useState} from "react";
 import FloorForm from "@/components/floor/FloorForm.tsx";
+import type {Floor} from "@/model/Floor.ts";
 
 
 export function Floor(){
@@ -10,8 +11,9 @@ export function Floor(){
     const [showCurrentFloor, setCurrentFloor] = useState("")
     const [showAddFloorForm, setShowAddFloorForm] = useState(false)
 
-    const activeFloor = floors?.find(floor => floor.id === showCurrentFloor)
-
+    const activeFloor: Floor | undefined = floors?.find(floor => floor.id === showCurrentFloor)
+    const height = activeFloor ? (activeFloor.height / 1000) * 100 : 0;
+    const width = activeFloor ?( activeFloor.width / 1000) * 100 : 0;
 
     if(isLoading){
         return <div>Loading ....</div>
@@ -23,10 +25,8 @@ export function Floor(){
 
     // todo: FloorNav component uithalen!!!!!
     return(
-        <div className="p-6">
-            <h1 className="text-2xl font-bold">Floor Management</h1>
-            <p className="text-sm text-gray-500">View and configure your building’s smart floors</p>
-            <nav className="flex flex-wrap justify-center items-center gap-4 mt-8">
+        <div className="p-6 h-full">
+            <nav className="flex flex-wrap justify-center items-center gap-4 my-8">
 
                 {floors?.map((floor) => (
                     <button
@@ -47,7 +47,20 @@ export function Floor(){
                     Add Floor
                 </button>
             </nav>
-            <div>{activeFloor?.name}</div>
+            { activeFloor &&
+                <div className="h-[90%] relative pt-5">
+                    <div className="absolute bg-[var(--secondary)] opacity-75 rounded-md" style={
+                        {
+                            width: `${width}%`,
+                            height: `${height}%`,
+                            left: `${activeFloor.x}px`,
+                            top: `${activeFloor.y}px`,
+                        }
+                    }></div>
+                </div>
+            }
+
+
 
             {showAddFloorForm && (
                 <FloorForm showForm={setShowAddFloorForm}/>
