@@ -1,3 +1,5 @@
+import type {Room} from "@/model/Room.ts";
+
 export interface Floor {
     id: string
     name: string
@@ -6,4 +8,5 @@ export interface Floor {
     x: number
     y: number
     description: string | null
+    rooms: Room[]
 }

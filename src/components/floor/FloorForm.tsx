@@ -9,6 +9,7 @@ import type {Floor} from "@/model/Floor.ts";
 import {useAddFloor} from "@/hooks/useFloors.ts";
 import {LoadingScreen} from "@/components/LoadingScreen.tsx";
 import {v4 as uuidv4} from 'uuid';
+import type {Room} from "@/model/Room.ts";
 
 interface FloorFormProps {
     showForm: (value: boolean) => void
@@ -16,7 +17,7 @@ interface FloorFormProps {
 
 const formSchema = z.object({
     floorName: z.string()
-        .min(1, "Floor name is required"),
+        .min(1, "FloorPage name is required"),
     width: z.number()
         .min(1, "Width must be at least 1 meter")
         .max(10, "Width cannot exceed 10 meters"),
@@ -58,6 +59,7 @@ export default function FloorForm({showForm}: FloorFormProps) {
             x: values.x_position,
             y: values.y_position,
             description: values.description || "",
+            rooms: new Array<Room>()
         }
         addFloor(floorToAdd)
         showForm(false)
@@ -76,10 +78,10 @@ export default function FloorForm({showForm}: FloorFormProps) {
                     name="floorName"
                     render={({field}) => (
                         <FormItem>
-                            <FormLabel>Floor name</FormLabel>
+                            <FormLabel>FloorPage name</FormLabel>
                             <FormControl>
                                 <Input
-                                    placeholder="e.g. Ground Floor"
+                                    placeholder="e.g. Ground FloorPage"
                                     {...field}
                                     className="placeholder-gray-400"
                                 />

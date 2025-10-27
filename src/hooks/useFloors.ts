@@ -18,7 +18,7 @@ export function useFloors(){
 
 export function useFloor(id: string){
     const {isLoading, isError, data: floor} = useQuery({
-        queryKey: ['floor', id],
+        queryKey: ['floors', id],
         queryFn: () => getFloorById(id),
     })
     return {
@@ -35,7 +35,7 @@ export function useAddFloor(){
         mutationFn: (floor: Floor) => postFloor(floor),
         onSuccess: async (floor: Floor) => {
             await queryClient.invalidateQueries({queryKey: ["floors"]})
-            await queryClient.invalidateQueries({queryKey: ["floor", floor.id]})
+            await queryClient.invalidateQueries({queryKey: ["floors", floor.id]})
         }
     })
 
@@ -49,7 +49,7 @@ export function useUpdateFloor(){
         mutationFn: (floor: Floor) => putFloor(floor),
         onSuccess: async (floor: Floor) => {
             await queryClient.invalidateQueries({queryKey: ["floors"]})
-            await queryClient.invalidateQueries({queryKey: ["floor", floor.id]})
+            await queryClient.invalidateQueries({queryKey: ["floors", floor.id]})
         }
     })
 
@@ -63,7 +63,7 @@ export function useDeleteFloor(){
         mutationFn: (floor: Floor) => deleteFloor(floor),
         onSuccess: async (floor: Floor) => {
             await queryClient.invalidateQueries({queryKey: ["floors"]})
-            await queryClient.invalidateQueries({queryKey: ["floor", floor.id]})
+            await queryClient.invalidateQueries({queryKey: ["floors", floor.id]})
         }
     })
 

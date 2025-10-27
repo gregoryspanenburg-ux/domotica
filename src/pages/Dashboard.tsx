@@ -3,8 +3,9 @@ import {SidebarProvider} from "@/components/ui/sidebar.tsx";
 import {AppHeader} from "@/components/sidebar/AppHeader.tsx";
 import {Route, Routes, useNavigate} from "react-router";
 import { useUser } from "@/context/UserContext";
-import {Floor} from "@/pages/floor/Floor.tsx";
+import {FloorPage} from "@/pages/floor/FloorPage.tsx";
 import {useEffect} from "react";
+import {RoomPage} from "@/pages/room/RoomPage.tsx";
 
 const routes = {
     floor: "floors",
@@ -32,8 +33,8 @@ export function Dashboard() {
                 <AppHeader title={`Welcome ${user?.name}`}/>
                 <main className="flex-1">
                     <Routes>
-                        <Route path={routes.floor} element={<Floor/>}/>
-                        <Route path={routes.rooms} element={<h1>ROOMS</h1>}/>
+                        <Route path={routes.floor} element={<FloorPage/>}/>
+                        <Route path={routes.rooms} element={<RoomPage/>}/>
                         <Route path={routes.controls} element={<h1>CONTROLS</h1>}/>
                         <Route path={routes.scenes} element={<h1>SCENES</h1>}/>
                     </Routes>

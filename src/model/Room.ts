@@ -1,6 +1,6 @@
 export interface Room{
+    id: string
     name: string
-    floor_id: string
     width: number
     height: number
     x: number

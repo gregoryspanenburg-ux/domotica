@@ -14,13 +14,11 @@ export async function getFloorById(id:string){
 
 export async function postFloor(floor: Floor){
     const {data: addedFloor} = await axios.post("/floors", floor);
-
     return addedFloor;
 }
 
 export async function putFloor(floor: Floor){
     const {data: updatedFloor} = await axios.put(`/floors/${floor.id}`, floor);
-
     return updatedFloor;
 }
 

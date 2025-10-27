@@ -18,7 +18,7 @@ interface FloorFormProps {
 
 const formSchema = z.object({
     floorName: z.string()
-        .min(1, "Floor name is required"),
+        .min(1, "FloorPage name is required"),
     width: z.number()
         .min(1, "Width must be at least 1 meter")
         .max(10, "Width cannot exceed 10 meters"),
@@ -79,6 +79,7 @@ export default function UpdateFloorForm({activeFloor}: FloorFormProps) {
             x: values.x_position,
             y: values.y_position,
             description: values.description || "",
+            rooms: activeFloor.rooms,
         }
         updateFloor(floorToUpdate)
     }
@@ -96,10 +97,10 @@ export default function UpdateFloorForm({activeFloor}: FloorFormProps) {
                     name="floorName"
                     render={({field}) => (
                         <FormItem>
-                            <FormLabel>Floor name</FormLabel>
+                            <FormLabel>FloorPage name</FormLabel>
                             <FormControl>
                                 <Input
-                                    placeholder="e.g. Ground Floor"
+                                    placeholder="e.g. Ground FloorPage"
                                     {...field}
                                     className="placeholder-gray-400"
                                 />

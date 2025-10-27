@@ -4,20 +4,149 @@
       "id": "bd3acbef-8183-496e-9eb8-e82703a4a845",
       "name": "Ground Floor",
       "width": 10,
-      "height": 8,
+      "height": 10,
       "x": 0,
       "y": 0,
-      "description": ""
+      "description": "",
+      "rooms": [
+        {
+          "id": "2691b6f5-e922-4d4f-a12f-02a6cec9c812",
+          "name": "Kitchen",
+          "width": 3,
+          "height": 6,
+          "x": 7,
+          "y": 0,
+          "description": ""
+        },
+        {
+          "id": "54fd679d-d7c8-452b-b430-349936f6d993",
+          "name": "Living Room",
+          "width": 7,
+          "height": 6,
+          "x": 0,
+          "y": 0,
+          "description": ""
+        },
+        {
+          "id": "7eaf0e12-dd03-49de-bf2a-b72b828f4847",
+          "name": "Entrance hall",
+          "width": 4,
+          "height": 2,
+          "x": 0,
+          "y": 8,
+          "description": ""
+        },
+        {
+          "id": "cbc6876b-b658-435c-aa7a-34c1dd6197b5",
+          "name": "Toilet",
+          "width": 2,
+          "height": 2,
+          "x": 8,
+          "y": 8,
+          "description": ""
+        },
+        {
+          "id": "fc651ef0-f5bf-4dae-8b77-266afb8fced7",
+          "name": "Storage room",
+          "width": 4,
+          "height": 2,
+          "x": 4,
+          "y": 8,
+          "description": ""
+        },
+        {
+          "id": "76924328-8a70-4b5d-9a5e-2ad1f1747e60",
+          "name": "Hallway",
+          "width": 10,
+          "height": 2,
+          "x": 0,
+          "y": 6,
+          "description": ""
+        }
+      ]
     },
     {
       "id": "f75dffe0-1bf1-49c6-a72e-048b639a82f0",
       "name": "First story",
-      "width": 9,
-      "height": 7,
-      "x": 1,
-      "y": 1,
-      "description": ""
+      "width": 10,
+      "height": 10,
+      "x": 0,
+      "y": 0,
+      "description": "",
+      "rooms": [
+        {
+          "id": "76f1d02c-3ded-4498-bc23-6bb32fed7773",
+          "name": "Main Bedroom",
+          "width": 5,
+          "height": 6,
+          "x": 0,
+          "y": 0,
+          "description": ""
+        },
+        {
+          "id": "9e693724-2a89-4cfe-946f-102b2fa83480",
+          "name": "Spare Bedroom #1",
+          "width": 4,
+          "height": 3,
+          "x": 6,
+          "y": 0,
+          "description": ""
+        },
+        {
+          "id": "dfd7bdbc-709d-4ac9-9f6d-a37e6fcd8729",
+          "name": "Spare Bedroom #2",
+          "width": 4,
+          "height": 3,
+          "x": 6,
+          "y": 3,
+          "description": ""
+        },
+        {
+          "id": "f14d9d27-dfaf-4bbc-9897-551c4002be54",
+          "name": "Hallway",
+          "width": 1,
+          "height": 6,
+          "x": 5,
+          "y": 0,
+          "description": ""
+        },
+        {
+          "id": "89b95d52-2891-484c-82a4-718adaf0fef5",
+          "name": "Hallway",
+          "width": 10,
+          "height": 2,
+          "x": 0,
+          "y": 6,
+          "description": ""
+        },
+        {
+          "id": "1272510f-e719-4fe8-ba5c-e43f63dd25d4",
+          "name": "Laundry Room",
+          "width": 2,
+          "height": 2,
+          "x": 0,
+          "y": 8,
+          "description": ""
+        },
+        {
+          "id": "d7816857-dd9f-414d-945e-6b7c4b67f3dc",
+          "name": "Bathroom",
+          "width": 4,
+          "height": 2,
+          "x": 2,
+          "y": 8,
+          "description": ""
+        },
+        {
+          "id": "57971db9-3020-44a6-b8a2-63a33e77bef4",
+          "name": "Office",
+          "width": 4,
+          "height": 2,
+          "x": 6,
+          "y": 8,
+          "description": ""
+        }
+      ]
     }
-  ],
-  "rooms": []
+  ]
 }
