@@ -53,8 +53,8 @@ export function Floor(){
                             <div className="absolute floor-plan" style={{
                                 top: `${activeFloor.y * 10}%`,
                                 left: `${activeFloor.x * 10}%`,
-                                right: `${((10 - activeFloor.width) * 10)}%`,
-                                bottom: `${((10 - activeFloor.height) * 10)}%`,
+                                width: `${activeFloor.width*3}vw`,
+                                height: `${activeFloor.height*3}vw`,
                             }}></div>
                         </div>
                     </div>

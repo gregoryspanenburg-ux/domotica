@@ -24,9 +24,11 @@ const formSchema = z.object({
         .min(1, "Length must be at least 1 meter")
         .max(10, "Length cannot exceed 10 meters"),
     x_position: z.number()
-        .min(0, "X position cannot be negative"),
+        .min(0, "X position cannot be negative")
+        .max(1, "X position cannot be higher than 1 meter"),
     y_position: z.number()
-        .min(0, "Y position cannot be negative"),
+        .min(0, "Y position cannot be negative")
+        .max(1, "Y position cannot be higher than 1 meter"),
     description: z.string()
         .max(500, "Description cannot exceed 500 characters")
         .optional(),
@@ -152,7 +154,7 @@ export default function FloorForm({showForm}: FloorFormProps) {
                                     <FormControl>
                                         <Input
                                             type="number"
-                                            placeholder="e.g. 0"
+                                            placeholder="e.g. 0,75"
                                             {...field}
                                             onChange={(e) => field.onChange(Number(e.target.value))}
                                             className="placeholder-gray-400"
@@ -176,7 +178,7 @@ export default function FloorForm({showForm}: FloorFormProps) {
                                     <FormControl>
                                         <Input
                                             type="number"
-                                            placeholder="e.g. 0"
+                                            placeholder="e.g. 0,25"
                                             {...field}
                                             onChange={(e) => field.onChange(Number(e.target.value))}
                                             className="placeholder-gray-400"
