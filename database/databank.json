@@ -147,6 +147,26 @@
           "description": ""
         }
       ]
+    },
+    {
+      "id": "c1a9e3a7-5609-4b34-83e8-ee6f41e67069",
+      "name": "Attic",
+      "width": 10,
+      "height": 6,
+      "x": 0,
+      "y": 1,
+      "description": "",
+      "rooms": [
+        {
+          "id": "0f974b77-9701-4c12-beaf-31d945de6af5",
+          "name": "Attic",
+          "width": 10,
+          "height": 6,
+          "x": 0,
+          "y": 0,
+          "description": ""
+        }
+      ]
     }
   ]
 }

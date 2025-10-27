@@ -21,16 +21,16 @@ const formSchema = z.object({
         .min(1, "FloorPage name is required"),
     width: z.number()
         .min(1, "Width must be at least 1 meter")
-        .max(10, "Width cannot exceed 10 meters"),
+        .max(15, "Width cannot exceed 15 meters"),
     height: z.number()
         .min(1, "Length must be at least 1 meter")
         .max(10, "Length cannot exceed 10 meters"),
     x_position: z.number()
         .min(0, "X position cannot be negative")
-        .max(1, "X position cannot be higher than 1 meter"),
+        .max(8, "X position cannot be higher than 8 meter"),
     y_position: z.number()
         .min(0, "Y position cannot be negative")
-        .max(1, "Y position cannot be higher than 1 meter"),
+        .max(8, "Y position cannot be higher than 8 meter"),
     description: z.string()
         .max(500, "Description cannot exceed 500 characters")
         .optional(),
@@ -117,7 +117,7 @@ export default function UpdateFloorForm({activeFloor}: FloorFormProps) {
                     <div className="col-span-6">
                         <FormField
                             control={form.control}
-                            name="height"
+                            name="width"
                             render={({field}) => (
                                 <FormItem>
                                     <FormLabel>Width</FormLabel>
@@ -141,7 +141,7 @@ export default function UpdateFloorForm({activeFloor}: FloorFormProps) {
                     <div className="col-span-6">
                         <FormField
                             control={form.control}
-                            name="width"
+                            name="height"
                             render={({field}) => (
                                 <FormItem>
                                     <FormLabel>Length</FormLabel>

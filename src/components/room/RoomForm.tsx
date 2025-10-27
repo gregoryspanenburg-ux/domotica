@@ -131,7 +131,7 @@ export default function RoomForm({ showForm , floor, room}: RoomFormProps) {
                     <div className="col-span-6">
                         <FormField
                             control={form.control}
-                            name="height"
+                            name="width"
                             render={({ field }) => (
                                 <FormItem>
                                     <FormLabel>Width</FormLabel>
@@ -155,7 +155,7 @@ export default function RoomForm({ showForm , floor, room}: RoomFormProps) {
                     <div className="col-span-6">
                         <FormField
                             control={form.control}
-                            name="width"
+                            name="height"
                             render={({ field }) => (
                                 <FormItem>
                                     <FormLabel>Length</FormLabel>
