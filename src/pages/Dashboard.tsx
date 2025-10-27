@@ -1,9 +1,10 @@
 import {AppSideBar} from "@/components/sidebar/AppSideBar.tsx";
 import {SidebarProvider} from "@/components/ui/sidebar.tsx";
 import {AppHeader} from "@/components/sidebar/AppHeader.tsx";
-import {Route, Routes} from "react-router";
+import {Route, Routes, useNavigate} from "react-router";
 import { useUser } from "@/context/UserContext";
-import {Floor} from "@/pages/Floor.tsx";
+import {Floor} from "@/pages/floor/Floor.tsx";
+import {useEffect} from "react";
 
 const routes = {
     floor: "floors",
@@ -14,17 +15,21 @@ const routes = {
 
 export function Dashboard() {
     const { user } = useUser();
+    const navigate = useNavigate();
 
-    if(!user){
-        // todo: create nice error page
-        return <p>No User logged in</p>
-    }
+    useEffect(() => {
+        if (!user) {
+            navigate("/", { replace: true });
+        }
+    }, [user, navigate]);
+
+    if (!user) return null;
 
     return (
         <SidebarProvider>
             <AppSideBar floorUrl={routes.floor} roomsUrl={routes.rooms} controlsUrl={routes.controls} scenesUrl={routes.scenes} />
             <div className="w-full flex flex-col">
-                <AppHeader title={`Welcome ${user.name}`}/>
+                <AppHeader title={`Welcome ${user?.name}`}/>
                 <main className="flex-1">
                     <Routes>
                         <Route path={routes.floor} element={<Floor/>}/>

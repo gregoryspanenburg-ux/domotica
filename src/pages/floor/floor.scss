@@ -1,0 +1,15 @@
+.floor-plan-container, .floor-details{
+  background-color: var(--card);
+  padding: 2em;
+  border-radius: 1em;
+}
+
+.floor-plan{
+  background: rgba(80, 227, 194, 0.61);
+  border-radius: 16px;
+  box-shadow: 0 4px 30px rgba(0, 0, 0, 0.1);
+  backdrop-filter: blur(14.3px);
+  -webkit-backdrop-filter: blur(14.3px);
+  border: 1px solid rgba(80, 227, 194, 1);
+  transition: all 0.5s;
+}

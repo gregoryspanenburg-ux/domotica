@@ -7,8 +7,24 @@ export async function getAllFloors(){
     return floors;
 }
 
+export async function getFloorById(id:string){
+    const {data: floor} = await axios.get<Floor>(`/floors/${id}`);
+    return floor;
+}
+
 export async function postFloor(floor: Floor){
     const {data: addedFloor} = await axios.post("/floors", floor);
 
     return addedFloor;
+}
+
+export async function putFloor(floor: Floor){
+    const {data: updatedFloor} = await axios.put(`/floors/${floor.id}`, floor);
+
+    return updatedFloor;
+}
+
+export async function deleteFloor(floor: Floor){
+    const {data: deletedFloor} = await axios.delete(`/floors/${floor.id}`);
+    return deletedFloor;
 }

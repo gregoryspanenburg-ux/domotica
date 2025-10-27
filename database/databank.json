@@ -3,19 +3,19 @@
     {
       "id": "bd3acbef-8183-496e-9eb8-e82703a4a845",
       "name": "Ground Floor",
-      "width": 900,
-      "height": 900,
+      "width": 10,
+      "height": 10,
       "x": 0,
       "y": 0,
       "description": null
     },
     {
-      "id": "da275950-7ab5-4fba-953d-da0016897cbf",
-      "name": "Living Room",
-      "width": 800,
-      "height": 900,
-      "x": 100,
-      "y": 0,
+      "id": "f75dffe0-1bf1-49c6-a72e-048b639a82f0",
+      "name": "First story",
+      "width": 10,
+      "height": 10,
+      "x": 1,
+      "y": 2,
       "description": ""
     }
   ],
