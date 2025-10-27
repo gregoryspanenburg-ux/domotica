@@ -267,7 +267,7 @@ export default function RoomForm({ showForm , floor, room}: RoomFormProps) {
                             className="text-gray-500 hover:text-destructive hover:border-destructive"
                             onClick={() => removeRoom()}
                         >
-                            Remove room from floor
+                            Remove Room
                         </Button>
                     }
 

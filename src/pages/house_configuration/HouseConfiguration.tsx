@@ -7,15 +7,30 @@ import UpdateFloorForm from "@/components/floor/UpdateFloorForm.tsx";
 import {FloorNav} from "@/components/floor/FloorNav.tsx";
 import { FloorPlan } from "@/components/floor/FloorPlan";
 import {LoadingScreen} from "@/components/LoadingScreen.tsx";
+import {
+    Tabs,
+    TabsList,
+    TabsTrigger,
+    TabsContent,
+} from "@/components/ui/tabs"
+import type {Room} from "@/model/Room.ts";
+import {RoomConfig} from "@/components/room/RoomConfig.tsx";
 
 
-export function FloorPage(){
+export function HouseConfiguration(){
 
     const {isLoading, isError, floors} = useFloors()
+
     const [showCurrentFloor, setCurrentFloor] = useState("")
     const [showAddFloorForm, setShowAddFloorForm] = useState(false)
 
+    const [, setShowRoomForm] = useState(false)
+    const [showSelectedRoom, setSelectedRoom] = useState("")
+
+
     const activeFloor: Floor | undefined = floors?.find(floor => floor.id === showCurrentFloor)
+    const activeRoom: Room | undefined = activeFloor?.rooms.find(room => room.id === showSelectedRoom)
+
 
     if(isLoading){
         return <LoadingScreen/>
@@ -28,14 +43,24 @@ export function FloorPage(){
     return(
         <div className="p-6 h-full flex flex-col">
             <FloorNav floors={floors} setCurrentFloor={setCurrentFloor} setShowAddFloorForm={setShowAddFloorForm} />
-
             {activeFloor && (
                 <div className="flex-1 w-full flex gap-6 pt-5">
                     <div className="flex-2 card-container">
                         <FloorPlan floor={activeFloor} />
                     </div>
                     <div className="flex-1 card-container">
-                        <UpdateFloorForm activeFloor={activeFloor} />
+                        <Tabs defaultValue="floor">
+                            <TabsList className="mb-2">
+                                <TabsTrigger value="floor">Edit floor</TabsTrigger>
+                                <TabsTrigger value="room">Edit room configuration</TabsTrigger>
+                            </TabsList>
+                            <TabsContent value="floor">
+                                <UpdateFloorForm activeFloor={activeFloor} />
+                            </TabsContent>
+                            <TabsContent value="room">
+                                <RoomConfig setSelectedRoom={setSelectedRoom} setShowRoomForm={setShowRoomForm} activeFloor={activeFloor} activeRoom={activeRoom} />
+                            </TabsContent>
+                        </Tabs>
                     </div>
                 </div>
             )}

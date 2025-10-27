@@ -1,18 +1,28 @@
-.floor-plan{
-  background: rgba(80, 227, 194, 0.61);
-  border-radius: 16px;
-  box-shadow: 0 4px 30px rgba(0, 0, 0, 0.1);
-  backdrop-filter: blur(14.3px);
-  -webkit-backdrop-filter: blur(14.3px);
-  border: 1px solid rgba(80, 227, 194, 1);
-  transition: all 0.5s;
+.floor-plan {
+  background: var(--floor-bg);
+  border-radius: 12px;
+  box-shadow: 0 4px 20px rgba(0, 0, 0, 0.15);
+  backdrop-filter: blur(10px);
+  -webkit-backdrop-filter: blur(10px);
+  border: 1px solid var(--floor-border);
+  transition: all 0.4s ease;
 }
-.room-plan{
-  background: rgba(255, 107, 107, 0.46);
-  border-radius: 16px;
-  box-shadow: 0 4px 30px rgba(0, 0, 0, 0.1);
-  backdrop-filter: blur(20px);
-  -webkit-backdrop-filter: blur(20px);
-  border: 1px solid rgba(255, 107, 107, 1);
-  transition: all 0.5s;
+
+.room-plan {
+  background: var(--room-bg);
+  border-radius: 10px;
+  box-shadow: 0 2px 15px rgba(0, 0, 0, 0.2);
+  backdrop-filter: blur(8px);
+  -webkit-backdrop-filter: blur(8px);
+  border: 1px solid var(--room-border);
+  color: var(--foreground);
+  font-size: 0.9rem;
+  text-align: center;
+  transition: all 0.3s ease;
+}
+
+.room-plan:hover {
+  background: color-mix(in srgb, var(--room-bg) 80%, white 10%);
+  transform: scale(1.03);
+  cursor: pointer;
 }

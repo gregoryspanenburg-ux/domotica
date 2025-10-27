@@ -6,18 +6,17 @@ import {
     SidebarMenu, SidebarMenuButton, SidebarMenuItem
 } from "@/components/ui/sidebar.tsx";
 import {SidebarItem} from "@/components/sidebar/SidebarItem.tsx";
-import {Clapperboard, DoorClosed, House, HouseWifi, LogOut, Settings2} from "lucide-react";
+import {Clapperboard, House, HouseWifi, LogOut, Settings2} from "lucide-react";
 import {useNavigate} from "react-router";
 import {DarkModeToggle} from "@/components/sidebar/DarkModeToggle.tsx";
 
 interface AppSideBarProps{
-    floorUrl: string,
-    roomsUrl: string,
+    houseConfigurationUrl: string,
     controlsUrl: string,
     scenesUrl: string
 }
 
-export function AppSideBar({floorUrl, roomsUrl, controlsUrl, scenesUrl}: AppSideBarProps){
+export function AppSideBar({houseConfigurationUrl, controlsUrl, scenesUrl}: AppSideBarProps){
     const navigate = useNavigate();
 
     return (
@@ -39,8 +38,7 @@ export function AppSideBar({floorUrl, roomsUrl, controlsUrl, scenesUrl}: AppSide
                     <SidebarGroupLabel>House Overview</SidebarGroupLabel>
                     <SidebarContent>
                         <SidebarMenu>
-                            <SidebarItem title="Floors" navigateTo={`/dashboard/${floorUrl}`} icon={<House />}/>
-                            <SidebarItem title="Rooms" navigateTo={`/dashboard/${roomsUrl}`} icon={<DoorClosed />}/>
+                            <SidebarItem title="House Configuration" navigateTo={`/dashboard/${houseConfigurationUrl}`} icon={<House />}/>
                             <SidebarItem title="Controls" navigateTo={`/dashboard/${controlsUrl}`} icon={<Settings2 />}/>
                             <SidebarItem title="Scenes" navigateTo={`/dashboard/${scenesUrl}`} icon={<Clapperboard />}/>
                         </SidebarMenu>

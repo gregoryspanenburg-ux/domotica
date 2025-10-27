@@ -80,6 +80,10 @@ html, body {
     --sidebar-accent-foreground: #1C1C1C;
     --sidebar-border: #D1D1D1;
     --sidebar-ring: #4A90E2;
+    --floor-bg: rgba(230, 230, 255, 0.4);
+    --floor-border: rgba(180, 180, 200, 0.8);
+    --room-bg: rgba(130, 180, 255, 0.25);
+    --room-border: rgba(160, 200, 255, 0.6);
 }
 
 .dark {
@@ -93,7 +97,7 @@ html, body {
     --primary-foreground: #FFFFFF;
     --secondary: #50E3C2;
     --secondary-foreground: #1E1E2F;
-    --muted: #2C2C3E;
+    --muted: #232334;
     --muted-foreground: #EAEAEA;
     --accent: #4A90E2;
     --accent-foreground: #FFFFFF;
@@ -114,7 +118,30 @@ html, body {
     --sidebar-accent-foreground: #1E1E2F;
     --sidebar-border: #3A3A4D;
     --sidebar-ring: #4A90E2;
+    --floor-bg: rgba(60, 60, 80, 0.45);
+    --floor-border: rgba(100, 100, 130, 0.8);
+    --room-bg: rgba(90, 130, 255, 0.25);
+    --room-border: rgba(120, 150, 255, 0.8);
 }
+
+.dark [role="tab"][data-state="active"] {
+    background-color: var(--chart-2);
+    color: var(--primary-foreground);
+    border-color: var(--chart-2);
+}
+
+.dark [role="tab"]:not([data-state="active"]) {
+    background-color: var(--muted);
+    color: var(--muted-foreground);
+    opacity: 0.8;
+}
+
+[role="tab"]:hover {
+    opacity: 1;
+    transition: all 0.2s ease;
+}
+
+
 
 @layer base {
     * {
