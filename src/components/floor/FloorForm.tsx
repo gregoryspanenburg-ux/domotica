@@ -223,7 +223,7 @@ export default function FloorForm({showForm}: FloorFormProps) {
                     >
                         Cancel
                     </Button>
-                    <Button type="submit">Submit</Button>
+                    <Button type="submit">Save Floor</Button>
                 </div>
             </form>
         </Form>
