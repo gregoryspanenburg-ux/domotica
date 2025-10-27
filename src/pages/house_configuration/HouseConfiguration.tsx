@@ -3,7 +3,7 @@ import {useState} from "react";
 import FloorForm from "@/components/floor/FloorForm.tsx";
 import type {Floor} from "@/model/Floor.ts";
 import "../../components/customerStyling/cardContainer.scss";
-import UpdateFloorForm from "@/components/floor/UpdateFloorForm.tsx";
+import FloorConfig from "@/components/floor/FloorConfig.tsx";
 import {FloorNav} from "@/components/floor/FloorNav.tsx";
 import { FloorPlan } from "@/components/floor/FloorPlan";
 import {LoadingScreen} from "@/components/LoadingScreen.tsx";
@@ -15,6 +15,7 @@ import {
 } from "@/components/ui/tabs"
 import type {Room} from "@/model/Room.ts";
 import {RoomConfig} from "@/components/room/RoomConfig.tsx";
+import RoomForm from "@/components/room/RoomForm.tsx";
 
 
 export function HouseConfiguration(){
@@ -24,8 +25,10 @@ export function HouseConfiguration(){
     const [showCurrentFloor, setCurrentFloor] = useState("")
     const [showAddFloorForm, setShowAddFloorForm] = useState(false)
 
-    const [, setShowRoomForm] = useState(false)
+    const [showRoomForm, setShowRoomForm] = useState(false)
     const [showSelectedRoom, setSelectedRoom] = useState("")
+
+
 
 
     const activeFloor: Floor | undefined = floors?.find(floor => floor.id === showCurrentFloor)
@@ -53,12 +56,16 @@ export function HouseConfiguration(){
                             <TabsList className="mb-2">
                                 <TabsTrigger value="floor">Edit floor</TabsTrigger>
                                 <TabsTrigger value="room">Edit room configuration</TabsTrigger>
+                                <TabsTrigger value="control">Configure Controls</TabsTrigger>
                             </TabsList>
                             <TabsContent value="floor">
-                                <UpdateFloorForm activeFloor={activeFloor} />
+                                <FloorConfig activeFloor={activeFloor} />
                             </TabsContent>
                             <TabsContent value="room">
                                 <RoomConfig setSelectedRoom={setSelectedRoom} setShowRoomForm={setShowRoomForm} activeFloor={activeFloor} activeRoom={activeRoom} />
+                            </TabsContent>
+                            <TabsContent value="control">
+
                             </TabsContent>
                         </Tabs>
                     </div>
@@ -72,6 +79,16 @@ export function HouseConfiguration(){
                     </div>
                 </div>
             )}
+
+            { showRoomForm && (
+                <div className="fixed inset-0 bg-black/40 flex items-center justify-center z-50 p-4">
+                    <div className="bg-[var(--color-background)] p-6 rounded-xl shadow-2xl w-full max-w-md space-y-6">
+                        <RoomForm showForm={setShowRoomForm} floor={activeFloor} room={undefined} />
+                    </div>
+                </div>
+            )
+
+            }
         </div>
     )
 }

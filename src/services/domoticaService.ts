@@ -1,5 +1,6 @@
 import axios from "axios";
 import type {Floor} from "@/model/Floor.ts";
+import type {Control} from "@/model/Control.ts";
 
 
 export async function getAllFloors(){
@@ -25,4 +26,14 @@ export async function putFloor(floor: Floor){
 export async function deleteFloor(floor: Floor){
     const {data: deletedFloor} = await axios.delete(`/floors/${floor.id}`);
     return deletedFloor;
+}
+
+export async function getAllControls(){
+    const {data: controls} = await axios.get<Control[]>("/controls");
+    return controls;
+}
+
+export async function postControl(control: Control){
+    const {data: addControl} = await axios.post(`/controls`, control);
+    return addControl;
 }

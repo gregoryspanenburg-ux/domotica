@@ -1,5 +1,6 @@
 export interface Control {
-    id: number;
+    id: string;
+    roomId: string;
     name: string;
     type: ControlType;
     upc: string;

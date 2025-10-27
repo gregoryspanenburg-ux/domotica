@@ -10,7 +10,7 @@ import {useDeleteFloor, useUpdateFloor} from "@/hooks/useFloors.ts";
 import {LoadingScreen} from "@/components/LoadingScreen.tsx";
 import {useEffect} from "react";
 
-// todo: FloorForm + UpdateFloorForm samenvoegen tot 1 component
+// todo: FloorForm + FloorConfig samenvoegen tot 1 component
 
 interface FloorFormProps {
     activeFloor: Floor;
@@ -37,7 +37,7 @@ const formSchema = z.object({
 });
 
 
-export default function UpdateFloorForm({activeFloor}: FloorFormProps) {
+export default function FloorConfig({activeFloor}: FloorFormProps) {
     const form = useForm<z.infer<typeof formSchema>>({
         resolver: zodResolver(formSchema),
         defaultValues: {
