@@ -1,1 +1,1 @@
-export const SCALE = 50; // 1meter = 50pixels
+export const SCALE = 45; // 1meter = 45pixels

@@ -5,6 +5,7 @@ import {Dashboard} from "@/pages/Dashboard.tsx";
 import {UserProvider} from "@/context/UserContext.tsx";
 import axios from "axios";
 import {QueryClientProvider, QueryClient} from "@tanstack/react-query";
+import { useState} from "react";
 
 axios.defaults.baseURL = "http://localhost:3001";
 const queryClient = new QueryClient();
@@ -21,13 +22,16 @@ declare global {
 window.__TANSTACK_QUERY_CLIENT__ = queryClient;
 
 function App() {
+
+    const [showTitle, setTitle] = useState("Welcome To Domotica!");
+
     return (
         <ThemeProvider defaultTheme="light" storageKey="vite-uit-theme">
             <UserProvider>
                 <QueryClientProvider client={queryClient}>
                     <BrowserRouter>
                         <Routes>
-                            <Route path="/dashboard/*" element={<Dashboard/>} />
+                            <Route path="/dashboard/*" element={<Dashboard showTitle={showTitle} setTitle={setTitle}/>} />
                             <Route path="/login" element={<Login/>} />
                             <Route path="/" element={<Navigate to={"/login"} />} />
                         </Routes>

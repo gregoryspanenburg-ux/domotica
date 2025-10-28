@@ -25,10 +25,10 @@ export function AppSideBar({houseConfigurationUrl, controlsUrl, scenesUrl}: AppS
                 <SidebarMenu>
                     <SidebarMenuItem>
                         <SidebarMenuButton asChild>
-                            <a href="/dashboard">
+                            <div onClick={() => navigate("/dashboard")}>
                                 <HouseWifi />
                                 <span className="text-base font-semibold">Domotica</span>
-                            </a>
+                            </div>
                         </SidebarMenuButton>
                     </SidebarMenuItem>
                 </SidebarMenu>

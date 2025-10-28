@@ -18,8 +18,11 @@ import {RoomConfig} from "@/components/room/RoomConfig.tsx";
 import RoomForm from "@/components/room/RoomForm.tsx";
 import {ControlConfig} from "@/components/control/ControlConfig.tsx";
 
+interface HouseConfigurationProps {
+    setTitle: (title: string) => void
+}
 
-export function HouseConfiguration(){
+export function HouseConfiguration({setTitle}: HouseConfigurationProps){
 
     const {isLoading, isError, floors} = useFloors()
 
@@ -29,8 +32,7 @@ export function HouseConfiguration(){
     const [showRoomForm, setShowRoomForm] = useState(false)
     const [showSelectedRoom, setSelectedRoom] = useState("")
 
-
-
+    setTitle("House Configuration")
 
     const activeFloor: Floor | undefined = floors?.find(floor => floor.id === showCurrentFloor)
     const activeRoom: Room | undefined = activeFloor?.rooms.find(room => room.id === showSelectedRoom)
