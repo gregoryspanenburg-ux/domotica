@@ -16,7 +16,7 @@ import { NativeSelect, NativeSelectOption } from "@/components/ui/native-select.
 import { v4 as uuidv4 } from "uuid"
 
 import type { Control, ControlType, ControlValue } from "@/model/Control.ts"
-import {useAddControl, useDeleteControl, useUpdateControl} from "@/hooks/useControls.ts"
+import { useAddControl, useDeleteControl, useUpdateControl } from "@/hooks/useControls.ts"
 import { LoadingScreen } from "@/components/LoadingScreen.tsx"
 import { useEffect } from "react"
 
@@ -25,6 +25,8 @@ const formSchema = z.object({
     upc: z.string().min(1, "UPC code is required"),
     type: z.enum(["light", "heating", "lock", "audio"]),
     description: z.string().optional(),
+    x: z.number().min(0).max(100),
+    y: z.number().min(0).max(100),
 })
 
 interface ControlFormProps {
@@ -45,8 +47,8 @@ export default function ControlForm({
                                         control,
                                     }: ControlFormProps) {
     const { addControl, isPending, isError, error } = useAddControl()
-    const {updateControl} = useUpdateControl()
-    const {deletedControl} = useDeleteControl()
+    const { updateControl } = useUpdateControl()
+    const { deletedControl } = useDeleteControl()
 
     const form = useForm<z.infer<typeof formSchema>>({
         resolver: zodResolver(formSchema),
@@ -55,6 +57,8 @@ export default function ControlForm({
             upc: control ? control.upc : "",
             type: control ? control.type : "light",
             description: control ? control.description || "" : "",
+            x: control ? control.x : position_x,
+            y: control ? control.y : position_y,
         },
     })
 
@@ -66,15 +70,19 @@ export default function ControlForm({
                     upc: control.upc,
                     type: control.type,
                     description: control.description || "",
+                    x: control.x,
+                    y: control.y,
                 }
                 : {
                     name: "",
                     upc: "",
                     type: "light",
                     description: "",
+                    x: position_x,
+                    y: position_y,
                 }
         )
-    }, [control, form])
+    }, [control, position_x, position_y, form])
 
     function getControlValue(type: ControlType): ControlValue {
         switch (type) {
@@ -101,14 +109,12 @@ export default function ControlForm({
                 upc: values.upc,
                 defaultValue: getControlValue(values.type),
                 value: getControlValue(values.type),
-                x: control.x,
-                y: control.y,
+                x: values.x,
+                y: values.y,
                 description: values.description,
             }
 
-            updateControl(updatedControl);
-            console.log("UPDATED CONTROL:",updatedControl)
-            console.log("OLD CONTROL:",control)
+            updateControl(updatedControl)
             closeForm()
             return
         }
@@ -121,8 +127,8 @@ export default function ControlForm({
             upc: values.upc,
             defaultValue: getControlValue(values.type),
             value: getControlValue(values.type),
-            x: position_x,
-            y: position_y,
+            x: values.x,
+            y: values.y,
             description: values.description,
         }
 
@@ -137,12 +143,15 @@ export default function ControlForm({
     }
 
     if (isPending) return <LoadingScreen />
-    if (isError) return <p>Error has occured: {error?.message}</p>
+    if (isError) return <p>Error has occurred: {error?.message}</p>
 
     return (
         <Form {...form}>
-            <form onSubmit={form.handleSubmit(onSubmit)} className="space-y-8 max-w-3xl mx-auto py-10">
-                {/* Control Name */}
+            <form
+                onSubmit={form.handleSubmit(onSubmit)}
+                className="space-y-6 max-w-3xl mx-auto py-10"
+            >
+                {/* Name */}
                 <FormField
                     control={form.control}
                     name="name"
@@ -157,8 +166,8 @@ export default function ControlForm({
                     )}
                 />
 
+                {/* UPC + Type */}
                 <div className="grid grid-cols-12 gap-4">
-                    {/* UPC */}
                     <div className="col-span-6">
                         <FormField
                             control={form.control}
@@ -174,8 +183,6 @@ export default function ControlForm({
                             )}
                         />
                     </div>
-
-                    {/* Type */}
                     <div className="col-span-6">
                         <FormField
                             control={form.control}
@@ -187,12 +194,55 @@ export default function ControlForm({
                                         <NativeSelect
                                             value={field.value}
                                             onChange={(e) => field.onChange(e.target.value)}
+                                            className="w-full"
                                         >
                                             <NativeSelectOption value="light">Light</NativeSelectOption>
                                             <NativeSelectOption value="heating">Heating</NativeSelectOption>
                                             <NativeSelectOption value="lock">Lock</NativeSelectOption>
                                             <NativeSelectOption value="audio">Audio</NativeSelectOption>
                                         </NativeSelect>
+                                    </FormControl>
+                                    <FormMessage />
+                                </FormItem>
+                            )}
+                        />
+                    </div>
+                </div>
+
+                {/* X + Y */}
+                <div className="grid grid-cols-12 gap-4">
+                    <div className="col-span-6">
+                        <FormField
+                            control={form.control}
+                            name="x"
+                            render={({ field }) => (
+                                <FormItem>
+                                    <FormLabel>X (%)</FormLabel>
+                                    <FormControl>
+                                        <Input
+                                            type="number"
+                                            {...field}
+                                            onChange={(e) => field.onChange(Number(e.target.value))}
+                                        />
+                                    </FormControl>
+                                    <FormMessage />
+                                </FormItem>
+                            )}
+                        />
+                    </div>
+                    <div className="col-span-6">
+                        <FormField
+                            control={form.control}
+                            name="y"
+                            render={({ field }) => (
+                                <FormItem>
+                                    <FormLabel>Y (%)</FormLabel>
+                                    <FormControl>
+                                        <Input
+                                            type="number"
+                                            {...field}
+                                            onChange={(e) => field.onChange(Number(e.target.value))}
+                                        />
                                     </FormControl>
                                     <FormMessage />
                                 </FormItem>
@@ -209,11 +259,11 @@ export default function ControlForm({
                         <FormItem>
                             <FormLabel>Description</FormLabel>
                             <FormControl>
-                                <textarea
-                                    placeholder="Optional description"
-                                    {...field}
-                                    className="w-full px-4 py-2 rounded-md border border-gray-300/50 bg-background text-sm focus:border-primary focus:ring-1 focus:ring-primary resize-none h-24 placeholder-gray-400"
-                                />
+                <textarea
+                    placeholder="Optional description"
+                    {...field}
+                    className="w-full px-4 py-2 rounded-md border border-gray-300/50 bg-background text-sm focus:border-primary focus:ring-1 focus:ring-primary resize-none h-24 placeholder-gray-400"
+                />
                             </FormControl>
                             <FormMessage />
                         </FormItem>
@@ -221,7 +271,7 @@ export default function ControlForm({
                 />
 
                 {/* Buttons */}
-                <div className="flex justify-end gap-3">
+                <div className="flex flex-wrap justify-end gap-3">
                     {!control && (
                         <Button
                             type="button"

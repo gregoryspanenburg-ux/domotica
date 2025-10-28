@@ -22,6 +22,7 @@ import {useEffect} from "react";
 
 interface RoomFormProps {
     showForm: (value: boolean) => void
+    setSelectedRoom: (value: string) => void
     floor: Floor | undefined
     room: Room | undefined
 }
@@ -30,12 +31,12 @@ const formSchema = z.object({
     roomName: z.string().min(1, "Room name is required"),
     width: z.number().min(1, "Width must be at least 1 meter").max(10, "Width cannot exceed 10 meters"),
     height: z.number().min(1, "Length must be at least 1 meter").max(10, "Length cannot exceed 10 meters"),
-    x_position: z.number().min(0, "X position cannot be negative").max(10, "X position cannot exceed 10 meter"),
+    x_position: z.number().min(0, "X position cannot be negative").max(15, "X position cannot exceed 15 meter"),
     y_position: z.number().min(0, "Y position cannot be negative").max(10, "Y position cannot exceed 10 meter"),
     description: z.string().max(500, "Description cannot exceed 500 characters").optional(),
 })
 
-export default function RoomForm({ showForm , floor, room}: RoomFormProps) {
+export default function RoomForm({ showForm , setSelectedRoom,floor, room}: RoomFormProps) {
     const form = useForm<z.infer<typeof formSchema>>({
         resolver: zodResolver(formSchema),
         defaultValues: {
@@ -82,6 +83,8 @@ export default function RoomForm({ showForm , floor, room}: RoomFormProps) {
             description: values.description || "",
         }
 
+        setSelectedRoom(roomToAdd.id)
+
         const updatedRooms = room ?
             floor.rooms.map(r => r.id === room.id ? roomToAdd : r) :
             [...floor.rooms, roomToAdd]
@@ -89,6 +92,7 @@ export default function RoomForm({ showForm , floor, room}: RoomFormProps) {
         const updatedFloor = { ...floor, rooms: updatedRooms }
 
         updateFloor(updatedFloor!)
+
         showForm(false)
     }
 

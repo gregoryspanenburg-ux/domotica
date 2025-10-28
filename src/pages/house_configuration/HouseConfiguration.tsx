@@ -63,7 +63,7 @@ export function HouseConfiguration(){
                                 <FloorConfig activeFloor={activeFloor} />
                             </TabsContent>
                             <TabsContent value="room">
-                                <RoomConfig setSelectedRoom={setSelectedRoom} setShowRoomForm={setShowRoomForm} activeFloor={activeFloor} activeRoom={activeRoom} />
+                                <RoomConfig selectedRoom={activeRoom ? activeRoom?.id : undefined} setSelectedRoom={setSelectedRoom} setShowRoomForm={setShowRoomForm} activeFloor={activeFloor} activeRoom={activeRoom} />
                             </TabsContent>
                             <TabsContent value="control">
                                 <ControlConfig activeRoom={activeRoom} setSelectedRoom={setSelectedRoom} activeFloor={activeFloor}/>
@@ -84,7 +84,7 @@ export function HouseConfiguration(){
             { showRoomForm && (
                 <div className="fixed inset-0 bg-black/40 flex items-center justify-center z-50 p-4">
                     <div className="bg-[var(--color-background)] p-6 rounded-xl shadow-2xl w-full max-w-md space-y-6">
-                        <RoomForm showForm={setShowRoomForm} floor={activeFloor} room={undefined} />
+                        <RoomForm setSelectedRoom={setSelectedRoom} showForm={setShowRoomForm} floor={activeFloor} room={undefined} />
                     </div>
                 </div>
             )

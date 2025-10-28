@@ -6,22 +6,23 @@ import { RoomSelect } from "./RoomSelect";
 
 interface RoomConfigProps {
     setSelectedRoom: (value: string) => void
+    selectedRoom: string | undefined
     setShowRoomForm: (value: boolean) => void
     activeFloor: Floor
     activeRoom: Room | undefined
 }
 
-export function RoomConfig({setSelectedRoom, setShowRoomForm, activeFloor, activeRoom}: RoomConfigProps) {
+export function RoomConfig({setSelectedRoom, selectedRoom ,setShowRoomForm, activeFloor, activeRoom}: RoomConfigProps) {
     return (
         <div className="h-full flex flex-col justify-between">
             <div className="w-ful flex flex-col gap-5">
                 <div className="flex w-full gap-4">
-                    <RoomSelect setSelectedRoom={setSelectedRoom} activeFloor={activeFloor} />
+                    <RoomSelect selectedRoom={selectedRoom} setSelectedRoom={setSelectedRoom} activeFloor={activeFloor} />
                     <Button onClick={() => setShowRoomForm(true)}>Add Room</Button>
                 </div>
                 <div>
                     {activeRoom &&
-                        <RoomForm showForm={() => {
+                        <RoomForm setSelectedRoom={setSelectedRoom} showForm={() => {
                         }} floor={activeFloor} room={activeRoom}/>
                     }
                 </div>

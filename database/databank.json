@@ -1,5 +1,109 @@
 {
-  "floors": [],
+  "floors": [
+    {
+      "id": "30cbb238-4972-45cd-8b81-b0d9f7cd2ed3",
+      "name": "Groundfloor",
+      "width": 15,
+      "height": 6,
+      "x": 0,
+      "y": 0,
+      "description": "",
+      "rooms": [
+        {
+          "id": "b117dc2f-2a3c-451c-a004-b1792b805dde",
+          "name": "Living Room",
+          "width": 6,
+          "height": 6,
+          "x": 0,
+          "y": 0,
+          "description": ""
+        },
+        {
+          "id": "de72c30b-5787-4a4a-b079-51d5c47a265f",
+          "name": "Entrance Hall",
+          "width": 3,
+          "height": 4,
+          "x": 6,
+          "y": 2,
+          "description": ""
+        },
+        {
+          "id": "d3c52117-fa10-44ef-917e-cd22e7dc6084",
+          "name": "Storage room",
+          "width": 3,
+          "height": 2,
+          "x": 6,
+          "y": 0,
+          "description": ""
+        },
+        {
+          "id": "6c1683c2-5042-44a8-a5c4-1ebceb21be98",
+          "name": "Kitchen",
+          "width": 4,
+          "height": 6,
+          "x": 9,
+          "y": 0,
+          "description": ""
+        },
+        {
+          "id": "c410b1e7-e40a-41e4-a66a-4bcc696fcfa0",
+          "name": "Bathroom",
+          "width": 2,
+          "height": 3,
+          "x": 13,
+          "y": 0,
+          "description": ""
+        },
+        {
+          "id": "770a2bbe-d174-4855-a37d-7c4c96a94622",
+          "name": "Laundry Room",
+          "width": 2,
+          "height": 3,
+          "x": 13,
+          "y": 3,
+          "description": ""
+        }
+      ]
+    },
+    {
+      "id": "c072a5d0-3f81-4d4f-8d02-562b01a19a23",
+      "name": "Upstairs",
+      "width": 15,
+      "height": 6,
+      "x": 0,
+      "y": 0,
+      "description": "",
+      "rooms": [
+        {
+          "id": "98ba5445-0284-4cf8-9f3f-9deea0e0af89",
+          "name": "Bedroom #1",
+          "width": 6,
+          "height": 6,
+          "x": 0,
+          "y": 0,
+          "description": ""
+        },
+        {
+          "id": "25b14cd2-0cd7-4935-8a2c-6a2c4a87d8e8",
+          "name": "Bedroom #2",
+          "width": 6,
+          "height": 6,
+          "x": 6,
+          "y": 0,
+          "description": ""
+        },
+        {
+          "id": "81b23ff7-8b7a-4187-bddb-90c2db95364f",
+          "name": "Office",
+          "width": 3,
+          "height": 6,
+          "x": 12,
+          "y": 0,
+          "description": ""
+        }
+      ]
+    }
+  ],
   "controls": [
     {
       "id": "c28b6c91-686b-4908-8bac-67e9723afaf7",
@@ -16,6 +120,90 @@
       "x": 88.65850764531028,
       "y": 12.728593635814633,
       "description": "Main heating in the kitchen"
+    },
+    {
+      "id": "9da4e4cc-ec13-4ffa-bd94-3f2d3a368239",
+      "roomId": "b117dc2f-2a3c-451c-a004-b1792b805dde",
+      "name": "Livingroom Light",
+      "type": "light",
+      "upc": "012345678901",
+      "defaultValue": {
+        "on": false,
+        "brightness": 100
+      },
+      "value": {
+        "on": false,
+        "brightness": 100
+      },
+      "x": 47.41100323624595,
+      "y": 35.80097087378641,
+      "description": "Big light in the livingroom"
+    },
+    {
+      "id": "2b5c30f7-26b0-467b-a18b-520db9c82fb2",
+      "roomId": "b117dc2f-2a3c-451c-a004-b1792b805dde",
+      "name": "Livingroom Lock",
+      "type": "lock",
+      "upc": "012345678902",
+      "defaultValue": {
+        "locked": true
+      },
+      "value": {
+        "locked": true
+      },
+      "x": 90,
+      "y": 85.96278317152104,
+      "description": "Door from the entrance hall to the living room"
+    },
+    {
+      "id": "b7a4c2d8-439b-49ee-89ee-ecd405d6cdc1",
+      "roomId": "b117dc2f-2a3c-451c-a004-b1792b805dde",
+      "name": "Livingroom heating",
+      "type": "heating",
+      "upc": "012345678903",
+      "defaultValue": {
+        "temperature": 20
+      },
+      "value": {
+        "temperature": 20
+      },
+      "x": 5.02,
+      "y": 75.93,
+      "description": "Central heating in the livingroom"
+    },
+    {
+      "id": "0ed95456-a86c-4a98-8af4-90903487aa62",
+      "roomId": "b117dc2f-2a3c-451c-a004-b1792b805dde",
+      "name": "Livingroom Stereo",
+      "type": "audio",
+      "upc": "012345678904",
+      "defaultValue": {
+        "playlist": "",
+        "volume": 50
+      },
+      "value": {
+        "playlist": "",
+        "volume": 50
+      },
+      "x": 24.11,
+      "y": 5.7,
+      "description": "Stereo system in the livingroom"
+    },
+    {
+      "id": "e01d601a-9cae-4816-a357-780a0ddc463b",
+      "roomId": "de72c30b-5787-4a4a-b079-51d5c47a265f",
+      "name": "Frontdoor lock",
+      "type": "lock",
+      "upc": "012345678907",
+      "defaultValue": {
+        "locked": true
+      },
+      "value": {
+        "locked": true
+      },
+      "x": 19.58,
+      "y": 85,
+      "description": ""
     }
   ]
 }

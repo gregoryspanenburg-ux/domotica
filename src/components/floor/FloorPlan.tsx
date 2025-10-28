@@ -4,6 +4,7 @@ import type {Room} from "@/model/Room.ts";
 import {RoomPlan} from "@/components/room/RoomPlan.tsx";
 import {useEffect, useState} from "react";
 import ControlForm from "@/components/control/ControlForm.tsx";
+import {SCALE} from "@/model/metrics.ts";
 
 interface FloorPlanProps{
     floor: Floor | undefined;
@@ -31,8 +32,8 @@ export function FloorPlan({floor}: FloorPlanProps){
             const yPercent = (yInDiv / rect.height) * 100;
 
             setControlForm(!showControlForm);
-            setPositionX(xPercent);
-            setPositionY(yPercent);
+            setPositionX(Number(xPercent.toFixed(2)));
+            setPositionY(Number(yPercent.toFixed(2)));
         }
 
         const roomDivs = document.querySelectorAll(".room-plan") as NodeListOf<HTMLDivElement>;
@@ -48,10 +49,10 @@ export function FloorPlan({floor}: FloorPlanProps){
         <div className="w-full h-full relative">
             { floor &&
                 <div className="absolute floor-plan" style={{
-                    top: `${floor.y * 10}%`,
-                    left: `${floor.x * 10}%`,
-                    width: `${floor.width*3}vw`,
-                    height: `${floor.height*3}vw`,
+                    top: `${floor.y * SCALE}px`,
+                    left: `${floor.x * SCALE}px`,
+                    width: `${floor.width * SCALE}px`,
+                    height: `${floor.height * SCALE}px`,
                 }}>
                     {
                         floor.rooms.map((room: Room) => (

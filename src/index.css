@@ -141,8 +141,6 @@ html, body {
     transition: all 0.2s ease;
 }
 
-
-
 @layer base {
     * {
         @apply border-border outline-ring/50;
