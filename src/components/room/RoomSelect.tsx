@@ -5,11 +5,15 @@ interface RoomSelectProps{
     setSelectedRoom:(value:string) => void
     selectedRoom: string | undefined
     activeFloor: Floor
+    setSelectedControl: (value: string) => void
 }
 
-export function RoomSelect({setSelectedRoom, selectedRoom ,activeFloor}: RoomSelectProps){
+export function RoomSelect({setSelectedRoom, setSelectedControl,selectedRoom ,activeFloor}: RoomSelectProps){
     return (
-        <NativeSelect value={selectedRoom} onChange={(e) => setSelectedRoom(e.target.value)}>
+        <NativeSelect value={selectedRoom} onChange={(e) => {
+            setSelectedRoom(e.target.value)
+            setSelectedControl("")
+        }}>
             <NativeSelectOption  value="">Select Room</NativeSelectOption>
             {
                 activeFloor?.rooms.map(room => (

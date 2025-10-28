@@ -29,7 +29,7 @@
         },
         {
           "id": "d3c52117-fa10-44ef-917e-cd22e7dc6084",
-          "name": "Storage room",
+          "name": "Storage Room",
           "width": 3,
           "height": 2,
           "x": 6,
@@ -203,6 +203,178 @@
       },
       "x": 19.58,
       "y": 85,
+      "description": ""
+    },
+    {
+      "id": "963cc328-37ec-41c9-8d14-0e2a9eeee762",
+      "roomId": "de72c30b-5787-4a4a-b079-51d5c47a265f",
+      "name": "Entrance hall light",
+      "type": "light",
+      "upc": "012345678906",
+      "defaultValue": {
+        "on": false,
+        "brightness": 100
+      },
+      "value": {
+        "on": false,
+        "brightness": 100
+      },
+      "x": 40,
+      "y": 25,
+      "description": ""
+    },
+    {
+      "id": "58607daa-bea5-495d-8a27-ca4f31293755",
+      "roomId": "d3c52117-fa10-44ef-917e-cd22e7dc6084",
+      "name": "Storage Room light",
+      "type": "light",
+      "upc": "012345678907",
+      "defaultValue": {
+        "on": false,
+        "brightness": 100
+      },
+      "value": {
+        "on": false,
+        "brightness": 100
+      },
+      "x": 40,
+      "y": 15,
+      "description": ""
+    },
+    {
+      "id": "8f75fe25-1f52-4b0e-a96a-63833f544611",
+      "roomId": "d3c52117-fa10-44ef-917e-cd22e7dc6084",
+      "name": "Storage Room Lock",
+      "type": "lock",
+      "upc": "012345678908",
+      "defaultValue": {
+        "locked": true
+      },
+      "value": {
+        "locked": true
+      },
+      "x": 15,
+      "y": 70,
+      "description": ""
+    },
+    {
+      "id": "6af4c902-623a-4001-9931-990d62400a74",
+      "roomId": "6c1683c2-5042-44a8-a5c4-1ebceb21be98",
+      "name": "Kitchen Lock",
+      "type": "lock",
+      "upc": "012345678908",
+      "defaultValue": {
+        "locked": true
+      },
+      "value": {
+        "locked": true
+      },
+      "x": 2.91,
+      "y": 73.02,
+      "description": ""
+    },
+    {
+      "id": "6e00d0ad-d56d-47c7-9592-24a35f18f1e4",
+      "roomId": "6c1683c2-5042-44a8-a5c4-1ebceb21be98",
+      "name": "Kitchen heating",
+      "type": "heating",
+      "upc": "012345678909",
+      "defaultValue": {
+        "temperature": 20
+      },
+      "value": {
+        "temperature": 20
+      },
+      "x": 42.72,
+      "y": 6.03,
+      "description": ""
+    },
+    {
+      "id": "0267c1f1-b513-41c1-8670-94eb216c6cce",
+      "roomId": "6c1683c2-5042-44a8-a5c4-1ebceb21be98",
+      "name": "Kitchen Light",
+      "type": "light",
+      "upc": "01234578910",
+      "defaultValue": {
+        "on": false,
+        "brightness": 100
+      },
+      "value": {
+        "on": false,
+        "brightness": 100
+      },
+      "x": 39.81,
+      "y": 34.18,
+      "description": ""
+    },
+    {
+      "id": "672943b6-0464-4f3a-aa02-203b287d3d97",
+      "roomId": "6c1683c2-5042-44a8-a5c4-1ebceb21be98",
+      "name": "Kitchen Stereo",
+      "type": "audio",
+      "upc": "01234578911",
+      "defaultValue": {
+        "playlist": "",
+        "volume": 50
+      },
+      "value": {
+        "playlist": "",
+        "volume": 50
+      },
+      "x": 11.65,
+      "y": 9.59,
+      "description": ""
+    },
+    {
+      "id": "15cedbaf-2801-489e-a57d-ca4cdd1b6666",
+      "roomId": "c410b1e7-e40a-41e4-a66a-4bcc696fcfa0",
+      "name": "Bathroom Light",
+      "type": "light",
+      "upc": "012345678912",
+      "defaultValue": {
+        "on": false,
+        "brightness": 100
+      },
+      "value": {
+        "on": false,
+        "brightness": 100
+      },
+      "x": 32.52,
+      "y": 72.73,
+      "description": ""
+    },
+    {
+      "id": "2fbe0075-ec64-454b-9044-39ebbcf8c5c3",
+      "roomId": "c410b1e7-e40a-41e4-a66a-4bcc696fcfa0",
+      "name": "Bathroom Heating",
+      "type": "heating",
+      "upc": "012345678913",
+      "defaultValue": {
+        "temperature": 20
+      },
+      "value": {
+        "temperature": 20
+      },
+      "x": 70.39,
+      "y": 15.78,
+      "description": ""
+    },
+    {
+      "id": "40764297-20c5-4c72-81f2-113b160685cf",
+      "roomId": "770a2bbe-d174-4855-a37d-7c4c96a94622",
+      "name": "Laundry Light",
+      "type": "light",
+      "upc": "012345678915",
+      "defaultValue": {
+        "on": false,
+        "brightness": 100
+      },
+      "value": {
+        "on": false,
+        "brightness": 100
+      },
+      "x": 41.26,
+      "y": 17.07,
       "description": ""
     }
   ]

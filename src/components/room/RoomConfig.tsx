@@ -17,7 +17,7 @@ export function RoomConfig({setSelectedRoom, selectedRoom ,setShowRoomForm, acti
         <div className="h-full flex flex-col justify-between">
             <div className="w-ful flex flex-col gap-5">
                 <div className="flex w-full gap-4">
-                    <RoomSelect selectedRoom={selectedRoom} setSelectedRoom={setSelectedRoom} activeFloor={activeFloor} />
+                    <RoomSelect selectedRoom={selectedRoom} setSelectedRoom={setSelectedRoom} activeFloor={activeFloor} setSelectedControl={() => {}} />
                     <Button onClick={() => setShowRoomForm(true)}>Add Room</Button>
                 </div>
                 <div>

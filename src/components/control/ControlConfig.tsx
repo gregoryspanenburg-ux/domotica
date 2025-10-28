@@ -22,7 +22,7 @@ export function ControlConfig({setSelectedRoom, activeFloor, activeRoom}: Contro
     return(
         <div>
             <div className="flex gap-5">
-                <RoomSelect selectedRoom={activeRoom?.id} setSelectedRoom={setSelectedRoom} activeFloor={activeFloor}/>
+                <RoomSelect selectedRoom={activeRoom?.id} setSelectedRoom={setSelectedRoom} activeFloor={activeFloor} setSelectedControl={setSelectedControl}/>
                 { activeRoom &&
                     <ControlSelect controls={controls ? controls : new Array<Control>()} setSelectedControl={setSelectedControl}/>
                 }
