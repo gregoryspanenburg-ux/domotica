@@ -30,14 +30,10 @@ export function FloorPlan({floor}: FloorPlanProps){
             const xPercent = (xInDiv / rect.width) * 100;
             const yPercent = (yInDiv / rect.height) * 100;
 
-            console.log("Klik positie in pixels:", xInDiv, yInDiv);
-            console.log("Klik positie in %:", xPercent.toFixed(2), yPercent.toFixed(2));
-
             setControlForm(!showControlForm);
             setPositionX(xPercent);
             setPositionY(yPercent);
         }
-
 
         const roomDivs = document.querySelectorAll(".room-plan") as NodeListOf<HTMLDivElement>;
         roomDivs.forEach(div => div.addEventListener("click", handleClick));
@@ -69,6 +65,7 @@ export function FloorPlan({floor}: FloorPlanProps){
                     <div className="bg-[var(--color-background)] p-6 rounded-xl shadow-2xl w-full max-w-md space-y-6">
                         <ControlForm
                             closeForm={() => setControlForm(false)}
+                            closeConfig={() => {}}
                             position_x={showPositionX}
                             position_y={showPositionY}
                             roomId={showClickedRoom}

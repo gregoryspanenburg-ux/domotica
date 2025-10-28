@@ -1,5 +1,6 @@
 import type {Room} from "@/model/Room.ts";
 import {useControls} from "@/hooks/useControls.ts";
+import {ControlIcon} from "@/components/control/ControlIcon.tsx";
 
 interface RoomPlanProps{
     room: Room;
@@ -21,7 +22,7 @@ export function RoomPlan({room}: RoomPlanProps){
                 <div className="absolute" style={{
                     top: `${c.y}%`,
                     left: `${c.x}%`,
-                }}>{c.name}</div>
+                }}><ControlIcon controlName={c.name} controlType={c.type}/></div>
             ))
             }
         </div>

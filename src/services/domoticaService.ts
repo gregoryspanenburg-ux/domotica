@@ -33,7 +33,22 @@ export async function getAllControls(){
     return controls;
 }
 
+export async function getAllControlsByRoomId(roomId:string){
+    const {data: controls} = await axios.get<Control[]>(`/controls?roomId=${roomId}`);
+    return controls;
+}
+
 export async function postControl(control: Control){
     const {data: addControl} = await axios.post(`/controls`, control);
     return addControl;
+}
+
+export async function putControl(control: Control){
+    const {data: updatedControl} = await axios.put(`/controls/${control.id}`, control);
+    return updatedControl;
+}
+
+export async function deleteControl(controlId:string){
+    const {data: deletedControl} = await axios.delete(`/controls/${controlId}`);
+    return deletedControl;
 }

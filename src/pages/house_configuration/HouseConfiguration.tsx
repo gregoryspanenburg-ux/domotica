@@ -16,6 +16,7 @@ import {
 import type {Room} from "@/model/Room.ts";
 import {RoomConfig} from "@/components/room/RoomConfig.tsx";
 import RoomForm from "@/components/room/RoomForm.tsx";
+import {ControlConfig} from "@/components/control/ControlConfig.tsx";
 
 
 export function HouseConfiguration(){
@@ -54,9 +55,9 @@ export function HouseConfiguration(){
                     <div className="flex-1 card-container">
                         <Tabs defaultValue="floor">
                             <TabsList className="mb-2">
-                                <TabsTrigger value="floor">Edit floor</TabsTrigger>
-                                <TabsTrigger value="room">Edit room configuration</TabsTrigger>
-                                <TabsTrigger value="control">Configure Controls</TabsTrigger>
+                                <TabsTrigger value="floor">Floor layout</TabsTrigger>
+                                <TabsTrigger value="room">Rooms</TabsTrigger>
+                                <TabsTrigger value="control">Controls</TabsTrigger>
                             </TabsList>
                             <TabsContent value="floor">
                                 <FloorConfig activeFloor={activeFloor} />
@@ -65,7 +66,7 @@ export function HouseConfiguration(){
                                 <RoomConfig setSelectedRoom={setSelectedRoom} setShowRoomForm={setShowRoomForm} activeFloor={activeFloor} activeRoom={activeRoom} />
                             </TabsContent>
                             <TabsContent value="control">
-
+                                <ControlConfig activeRoom={activeRoom} setSelectedRoom={setSelectedRoom} activeFloor={activeFloor}/>
                             </TabsContent>
                         </Tabs>
                     </div>
