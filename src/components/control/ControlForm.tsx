@@ -16,9 +16,10 @@ import { NativeSelect, NativeSelectOption } from "@/components/ui/native-select.
 import { v4 as uuidv4 } from "uuid"
 
 import type { Control, ControlType, ControlValue } from "@/model/Control.ts"
-import { useAddControl, useDeleteControl, useUpdateControl } from "@/hooks/useControls.ts"
+import {useAddControl, useControlsOfRoom, useDeleteControl, useUpdateControl} from "@/hooks/useControls.ts"
 import { LoadingScreen } from "@/components/LoadingScreen.tsx"
 import { useEffect } from "react"
+import {toast} from "sonner";
 
 const formSchema = z.object({
     name: z.string().min(1, "Control name is required"),
@@ -49,6 +50,7 @@ export default function ControlForm({
     const { addControl, isPending, isError, error } = useAddControl()
     const { updateControl } = useUpdateControl()
     const { deletedControl } = useDeleteControl()
+    const {controlsOfRoom} = useControlsOfRoom(roomId)
 
     const form = useForm<z.infer<typeof formSchema>>({
         resolver: zodResolver(formSchema),
@@ -99,6 +101,32 @@ export default function ControlForm({
         }
     }
 
+    function controlAlreadyPresent(type : string){
+        return (controlsOfRoom?.find(c => c.type === type) != null)
+    }
+
+    function existingControlValidation(updatedControl: Control){
+        if(updatedControl.type === "heating"){
+            if(controlAlreadyPresent("heating")) {
+                toast.error( "Heating control already present",{
+                        description: "One room cannot have two heating controls at the same time",
+                    }
+                )
+                return true;
+            }
+        } else if(updatedControl.type === "audio"){
+            if(controlAlreadyPresent("audio")) {
+                toast.error( "Audio control already present",{
+                        description: "One room cannot have two audio controls at the same time",
+                    }
+                )
+                return true;
+            }
+        }
+
+        return false;
+    }
+
     function onSubmit(values: z.infer<typeof formSchema>) {
         if (control) {
             const updatedControl: Control = {
@@ -113,9 +141,13 @@ export default function ControlForm({
                 y: values.y,
                 description: values.description,
             }
+            if(existingControlValidation(updatedControl)) return
 
             updateControl(updatedControl)
             closeForm()
+            toast.success("Control updated!", {
+                description: `Control ${updatedControl.name} has been updated successfully`,
+            })
             return
         }
 
@@ -132,8 +164,14 @@ export default function ControlForm({
             description: values.description,
         }
 
+        if(existingControlValidation(newControl)) return
+
         addControl(newControl)
         closeForm()
+
+        toast.success("Control added!", {
+            description: `Control ${newControl.name} has been added successfully`,
+        })
     }
 
     function removeControl() {
@@ -151,7 +189,6 @@ export default function ControlForm({
                 onSubmit={form.handleSubmit(onSubmit)}
                 className="space-y-6 max-w-3xl mx-auto py-10"
             >
-                {/* Name */}
                 <FormField
                     control={form.control}
                     name="name"
@@ -166,7 +203,6 @@ export default function ControlForm({
                     )}
                 />
 
-                {/* UPC + Type */}
                 <div className="grid grid-cols-12 gap-4">
                     <div className="col-span-6">
                         <FormField
@@ -209,7 +245,7 @@ export default function ControlForm({
                     </div>
                 </div>
 
-                {/* X + Y */}
+
                 <div className="grid grid-cols-12 gap-4">
                     <div className="col-span-6">
                         <FormField

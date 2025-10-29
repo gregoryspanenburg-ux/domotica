@@ -19,6 +19,8 @@ import type {Floor} from "@/model/Floor.ts";
 import {useUpdateFloor} from "@/hooks/useFloors.ts";
 import {LoadingScreen} from "@/components/LoadingScreen.tsx";
 import {useEffect} from "react";
+import {useDeleteControlByRoomId} from "@/hooks/useControls.ts";
+import { toast } from "sonner"
 
 interface RoomFormProps {
     showForm: (value: boolean) => void
@@ -69,6 +71,8 @@ export default function RoomForm({ showForm , setSelectedRoom,floor, room}: Room
 
      const { updateFloor, isPending, isError, error } = useUpdateFloor()
 
+    const {deletedControl} = useDeleteControlByRoomId()
+
 
     function onSubmit(values: z.infer<typeof formSchema>) {
         if(!floor) return;
@@ -93,17 +97,26 @@ export default function RoomForm({ showForm , setSelectedRoom,floor, room}: Room
 
         updateFloor(updatedFloor!)
 
+        toast.success("Rooms of floor updated!", {
+            description: `Rooms of flooor ${updatedFloor.name} have been updated successfully.`,
+        })
+
         showForm(false)
     }
 
     function removeRoom() {
         if (!floor || !room) return;
 
+        deletedControl(room.id)
+
         const updatedRooms = floor.rooms.filter(r => r.id !== room.id);
         const updatedFloor: Floor = { ...floor, rooms: updatedRooms };
 
         updateFloor(updatedFloor);
 
+        toast.success("Room deleted!", {
+            description: `Room ${room.name} has been deleted successfully.`,
+        })
         showForm(false);
     }
 

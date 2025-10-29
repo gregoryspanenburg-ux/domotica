@@ -23,10 +23,17 @@ export async function putFloor(floor: Floor){
     return updatedFloor;
 }
 
-export async function deleteFloor(floor: Floor){
-    const {data: deletedFloor} = await axios.delete(`/floors/${floor.id}`);
+export async function deleteFloor(floor: Floor) {
+    if (floor.rooms.length > 0) {
+        await Promise.all(
+            floor.rooms.map(room => deleteControlsOfRoomId(room.id))
+        );
+    }
+
+    const { data: deletedFloor } = await axios.delete(`/floors/${floor.id}`);
     return deletedFloor;
 }
+
 
 export async function getAllControls(){
     const {data: controls} = await axios.get<Control[]>("/controls");
@@ -51,4 +58,10 @@ export async function putControl(control: Control){
 export async function deleteControl(controlId:string){
     const {data: deletedControl} = await axios.delete(`/controls/${controlId}`);
     return deletedControl;
+}
+
+export async function deleteControlsOfRoomId (roomId: string) {
+    const controls  = await getAllControlsByRoomId(roomId)
+     await Promise.all(controls.map(c => axios.delete(`/controls/${c.id}`)));
+    return roomId
 }

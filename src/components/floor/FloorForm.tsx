@@ -10,6 +10,7 @@ import {useAddFloor} from "@/hooks/useFloors.ts";
 import {LoadingScreen} from "@/components/LoadingScreen.tsx";
 import {v4 as uuidv4} from 'uuid';
 import type {Room} from "@/model/Room.ts";
+import { toast } from "sonner"
 
 interface FloorFormProps {
     showForm: (value: boolean) => void
@@ -63,6 +64,9 @@ export default function FloorForm({showForm}: FloorFormProps) {
         }
         addFloor(floorToAdd)
         showForm(false)
+        toast.success("Floor added!",{
+            description: `Floor ${floorToAdd.name} has been created successfully!`
+        })
     }
 
     if (isPending) return <LoadingScreen/>

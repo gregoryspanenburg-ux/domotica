@@ -1,6 +1,6 @@
 import {useMutation, useQuery, useQueryClient} from "@tanstack/react-query";
 import {
-    deleteControl,
+    deleteControl, deleteControlsOfRoomId,
     getAllControls,
     getAllControlsByRoomId,
     postControl,
@@ -24,7 +24,7 @@ export function useControls(){
 }
 
 export function useControlsOfRoom(roomId: string){
-    const {isLoading, isError, data: controls} = useQuery({
+    const {isLoading, isError, data: controlsOfRoom} = useQuery({
         queryKey: ["controls", roomId ],
         queryFn: () => getAllControlsByRoomId(roomId),
         enabled: !!roomId
@@ -33,7 +33,7 @@ export function useControlsOfRoom(roomId: string){
     return {
         isLoading,
         isError,
-        controls
+        controlsOfRoom
     }
 }
 
@@ -73,6 +73,22 @@ export function useDeleteControl(){
         onSuccess: async (control: Control) => {
             await queryClient.invalidateQueries({queryKey: ["controls"]})
             await queryClient.invalidateQueries({queryKey: ["controls", control.id]})
+        }
+    })
+
+    return {deletedControl, isPending, isError, error}
+}
+
+
+
+export function useDeleteControlByRoomId(){
+    const queryClient = useQueryClient()
+
+    const {mutate: deletedControl, isPending, isError, error} = useMutation({
+        mutationFn: (roomId: string) => deleteControlsOfRoomId(roomId),
+        onSuccess: async (roomId: string) => {
+            await queryClient.invalidateQueries({queryKey: ["controls"]})
+            await queryClient.invalidateQueries({queryKey: ["controls", roomId]})
         }
     })
 

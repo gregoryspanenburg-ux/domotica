@@ -9,6 +9,7 @@ import type {Floor} from "@/model/Floor.ts";
 import {useDeleteFloor, useUpdateFloor} from "@/hooks/useFloors.ts";
 import {LoadingScreen} from "@/components/LoadingScreen.tsx";
 import {useEffect} from "react";
+import {toast} from "sonner";
 
 // todo: FloorForm + FloorConfig samenvoegen tot 1 component
 
@@ -82,6 +83,9 @@ export default function FloorConfig({activeFloor}: FloorFormProps) {
             rooms: activeFloor.rooms,
         }
         updateFloor(floorToUpdate)
+        toast.success("Floor updated!", {
+            description: `Floor ${floorToUpdate.name} has been updated successfully!`,
+        })
     }
 
     if (isPending) return <LoadingScreen/>
@@ -238,7 +242,12 @@ export default function FloorConfig({activeFloor}: FloorFormProps) {
                         type="button"
                         variant="outline"
                         className="text-gray-500 hover:text-destructive hover:border-destructive"
-                        onClick={() => deletedFloor(activeFloor)}
+                        onClick={() => {
+                            toast.success("Floor deleted!",{
+                                description: `Floor ${activeFloor.name} has been deleted successfully!`
+                            })
+                            deletedFloor(activeFloor)
+                        }}
                     >
                         Delete
                     </Button>
