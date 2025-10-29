@@ -13,7 +13,7 @@ interface ControlCardSettingsProps{
 export function ControlCardSettings({control} : ControlCardSettingsProps){
     return(
         <Popover>
-            <PopoverTrigger>
+            <PopoverTrigger asChild>
                 <Button variant="secondary" size="sm" className="text-sm">Settings</Button>
             </PopoverTrigger>
             <PopoverContent>

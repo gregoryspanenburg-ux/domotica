@@ -1,7 +1,11 @@
 import axios from "axios";
 import type {Floor} from "@/model/Floor.ts";
 import type {Control} from "@/model/Control.ts";
+import type {Scene} from "@/model/Scene.ts";
 
+/*
+*       Floors + rooms
+* */
 
 export async function getAllFloors(){
     const {data: floors} = await axios.get<Floor[]>("/floors");
@@ -35,6 +39,10 @@ export async function deleteFloor(floor: Floor) {
 }
 
 
+/*
+*       Controls
+* */
+
 export async function getAllControls(){
     const {data: controls} = await axios.get<Control[]>("/controls");
     return controls;
@@ -65,3 +73,50 @@ export async function deleteControlsOfRoomId (roomId: string) {
      await Promise.all(controls.map(c => axios.delete(`/controls/${c.id}`)));
     return roomId
 }
+
+
+/*
+*       Scenes
+* */
+
+export async function getAllScenes(){
+    const {data: scenes} = await axios.get<Scene[]>("/scenes");
+    return scenes;
+
+}
+
+export async function getSceneById(sceneId:string){
+    const {data: scene} = await axios.get<Scene>(`/scenes/${sceneId}`);
+    return scene;
+}
+
+export async function postScene(scene: Scene){
+    const {data: addedScene} = await axios.post("/scenes", scene);
+    return addedScene;
+}
+
+export async function putScene(scene: Scene){
+    const {data: updatedScene} = await axios.put(`/scenes/${scene.id}`, scene);
+    return updatedScene;
+}
+
+export async function deleteScene(scene: Scene){
+    const {data: updatedScene} = await axios.delete(`/scenes/${scene.id}`);
+    return updatedScene;
+}
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+

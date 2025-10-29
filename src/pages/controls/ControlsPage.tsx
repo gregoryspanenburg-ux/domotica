@@ -14,8 +14,8 @@ export function ControlsPage({setTitle}: ControlsPageProps) {
     setTitle("Controls")
 
     return (
-        <Tabs className="p-4">
-            <TabsList>
+        <Tabs defaultValue="dashboard" className="p-4">
+            <TabsList >
                 <TabsTrigger value="dashboard">Dashboard</TabsTrigger>
                 <TabsTrigger value="map">Map</TabsTrigger>
             </TabsList>

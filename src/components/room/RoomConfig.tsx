@@ -26,7 +26,6 @@ export function RoomConfig({setSelectedRoom, selectedRoom ,setShowRoomForm, acti
                         }} floor={activeFloor} room={activeRoom}/>
                     }
                 </div>
-
             </div>
 
 

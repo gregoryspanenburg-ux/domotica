@@ -7,6 +7,7 @@ import {HouseConfiguration} from "@/pages/house_configuration/HouseConfiguration
 import {useEffect} from "react";
 import {ControlsPage} from "@/pages/controls/ControlsPage.tsx";
 import {Toaster} from "sonner";
+import { ScenesPage } from "./scenes/ScenesPage";
 
 const routes = {
     houseConfiguration: "house_configuration",
@@ -44,7 +45,7 @@ export function Dashboard({showTitle, setTitle}: DashboardProps) {
                     <Routes>
                         <Route path={routes.houseConfiguration} element={<HouseConfiguration setTitle={setTitle}/>}/>
                         <Route path={routes.controls} element={<ControlsPage setTitle={setTitle}/>}/>
-                        <Route path={routes.scenes} element={<h1>SCENES</h1>}/>
+                        <Route path={routes.scenes} element={<ScenesPage/>}/>
                     </Routes>
                 </main>
             <Toaster/>
