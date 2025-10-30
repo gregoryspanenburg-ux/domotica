@@ -9,6 +9,7 @@ import {SidebarItem} from "@/components/sidebar/SidebarItem.tsx";
 import {Clapperboard, House, HouseWifi, LogOut, Settings2} from "lucide-react";
 import {useNavigate} from "react-router";
 import {DarkModeToggle} from "@/components/sidebar/DarkModeToggle.tsx";
+import {useUser} from "@/context/UserContext.tsx";
 
 interface AppSideBarProps{
     houseConfigurationUrl: string,
@@ -18,6 +19,7 @@ interface AppSideBarProps{
 
 export function AppSideBar({houseConfigurationUrl, controlsUrl, scenesUrl}: AppSideBarProps){
     const navigate = useNavigate();
+    const {user} = useUser()
 
     return (
         <Sidebar>
@@ -38,7 +40,9 @@ export function AppSideBar({houseConfigurationUrl, controlsUrl, scenesUrl}: AppS
                     <SidebarGroupLabel>House Overview</SidebarGroupLabel>
                     <SidebarContent>
                         <SidebarMenu>
-                            <SidebarItem title="House Configuration" navigateTo={`/dashboard/${houseConfigurationUrl}`} icon={<House />}/>
+                            { user?.role === "admin" &&
+                                <SidebarItem title="House Configuration" navigateTo={`/dashboard/${houseConfigurationUrl}`} icon={<House />}/>
+                            }
                             <SidebarItem title="Controls" navigateTo={`/dashboard/${controlsUrl}`} icon={<Settings2 />}/>
                             <SidebarItem title="Scenes" navigateTo={`/dashboard/${scenesUrl}`} icon={<Clapperboard />}/>
                         </SidebarMenu>

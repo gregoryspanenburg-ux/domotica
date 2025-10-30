@@ -7,7 +7,7 @@ export interface Scene{
     image: string
     description: string
     isActive: boolean
-
+    isGlobal: boolean
 }
 
 interface ControlSetting{

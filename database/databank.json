@@ -1,5 +1,123 @@
 {
-  "floors": [],
-  "controls": [],
-  "scenes": []
+  "floors": [
+    {
+      "id": "1a8e246a-43d7-4646-9b04-c1faa015aa15",
+      "name": "Groundfloor",
+      "width": 10,
+      "height": 10,
+      "x": 0,
+      "y": 0,
+      "description": "",
+      "rooms": [
+        {
+          "id": "2f13bbbd-3a89-4871-a789-5cf772976338",
+          "name": "Livingroom",
+          "width": 10,
+          "height": 10,
+          "x": 0,
+          "y": 0,
+          "description": ""
+        }
+      ]
+    }
+  ],
+  "controls": [
+    {
+      "id": "fb5c4d01-0144-487b-bc1a-065c46b30627",
+      "roomId": "2f13bbbd-3a89-4871-a789-5cf772976338",
+      "name": "Livingroom light #1",
+      "type": "light",
+      "upc": "1656514615615",
+      "defaultValue": {
+        "on": false,
+        "brightness": 100
+      },
+      "value": {
+        "on": false,
+        "brightness": 100
+      },
+      "x": 21.74,
+      "y": 47.87,
+      "description": ""
+    },
+    {
+      "id": "9d5ed3cc-bbb1-42d0-9f2e-aecf1de3e9ba",
+      "roomId": "2f13bbbd-3a89-4871-a789-5cf772976338",
+      "name": "Livingroom light #2",
+      "type": "light",
+      "upc": "65161565116+5",
+      "defaultValue": {
+        "on": false,
+        "brightness": 100
+      },
+      "value": {
+        "on": false,
+        "brightness": 100
+      },
+      "x": 75.03,
+      "y": 51.75,
+      "description": ""
+    },
+    {
+      "id": "4616f559-23a8-4404-8498-1a927c0b2136",
+      "roomId": "2f13bbbd-3a89-4871-a789-5cf772976338",
+      "name": "Livingroom heating",
+      "type": "heating",
+      "upc": "15615651615",
+      "defaultValue": {
+        "temperature": 20
+      },
+      "value": {
+        "temperature": 20
+      },
+      "x": 45.9,
+      "y": 12.06,
+      "description": ""
+    }
+  ],
+  "scenes": [
+    {
+      "id": "720ec110-0bf9-4f2f-af73-e7dfb92e9206",
+      "name": "Livingroom lights",
+      "description": "",
+      "image": "",
+      "controls": [
+        {
+          "controlId": "fb5c4d01-0144-487b-bc1a-065c46b30627",
+          "type": "light",
+          "value": {
+            "on": true,
+            "brightness": 100
+          }
+        },
+        {
+          "controlId": "9d5ed3cc-bbb1-42d0-9f2e-aecf1de3e9ba",
+          "type": "light",
+          "value": {
+            "on": true,
+            "brightness": 100
+          }
+        }
+      ],
+      "isActive": false,
+      "isGlobal": true
+    },
+    {
+      "id": "93fecfed-b2b1-4563-8af2-f7ef3e147049",
+      "name": "Livingroom noice and hot",
+      "description": "",
+      "image": "https://aamasonry.ca/wp-content/uploads/2024/10/large-stone-fireplace.jpg",
+      "controls": [
+        {
+          "controlId": "4616f559-23a8-4404-8498-1a927c0b2136",
+          "type": "heating",
+          "value": {
+            "temperature": 23
+          }
+        }
+      ],
+      "isActive": false,
+      "isGlobal": false
+    }
+  ]
 }

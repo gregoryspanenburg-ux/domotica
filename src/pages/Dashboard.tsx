@@ -43,7 +43,9 @@ export function Dashboard({showTitle, setTitle}: DashboardProps) {
                 <AppHeader title={showTitle}/>
                 <main className="flex-1">
                     <Routes>
-                        <Route path={routes.houseConfiguration} element={<HouseConfiguration setTitle={setTitle}/>}/>
+                        { user.role === 'admin' &&
+                            <Route path={routes.houseConfiguration} element={<HouseConfiguration setTitle={setTitle}/>}/>
+                        }
                         <Route path={routes.controls} element={<ControlsPage setTitle={setTitle}/>}/>
                         <Route path={routes.scenes} element={<ScenesPage/>}/>
                     </Routes>

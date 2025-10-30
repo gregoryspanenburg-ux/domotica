@@ -17,6 +17,8 @@ import { toast } from "sonner"
 import type { Scene } from "@/model/Scene.ts"
 import { useAddScene, useUpdateScene } from "@/hooks/useScenes.ts"
 import { useEffect } from "react"
+import {useUser} from "@/context/UserContext.tsx";
+
 
 interface SceneFormProps {
     closeForm: () => void
@@ -34,6 +36,7 @@ type SceneFormValues = z.infer<typeof sceneFormSchema>
 export function SceneForm({ closeForm, scene }: SceneFormProps) {
     const { addScene } = useAddScene()
     const { updateScene } = useUpdateScene()
+    const {user} = useUser()
 
     const form = useForm<SceneFormValues>({
         resolver: zodResolver(sceneFormSchema),
@@ -62,6 +65,7 @@ export function SceneForm({ closeForm, scene }: SceneFormProps) {
                 image: values.image ?? "",
                 controls: scene.controls,
                 isActive: scene.isActive,
+                isGlobal: scene.isGlobal,
             }
 
             updateScene(updatedScene)
@@ -76,6 +80,7 @@ export function SceneForm({ closeForm, scene }: SceneFormProps) {
                 image: values.image ?? "",
                 controls: [],
                 isActive: false,
+                isGlobal: user?.role === "admin"
             }
 
             addScene(newScene)
