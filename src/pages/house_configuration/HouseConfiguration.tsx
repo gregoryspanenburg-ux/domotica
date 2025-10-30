@@ -48,50 +48,70 @@ export function HouseConfiguration({setTitle}: HouseConfigurationProps){
 
     return(
         <div className="p-6 h-full flex flex-col">
-            <FloorNav floors={floors} setCurrentFloor={setCurrentFloor} setShowAddFloorForm={setShowAddFloorForm} />
+            <FloorNav
+                floors={floors}
+                setCurrentFloor={setCurrentFloor}
+                setShowAddFloorForm={setShowAddFloorForm}
+            />
+
             {activeFloor && (
-                <div className="flex-1 w-full flex gap-6 pt-5">
-                    <div className="flex-2 card-container">
+                <div className="flex-1 w-full flex flex-col lg:flex-row gap-6 pt-5">
+                    <div className="sm-flex-0 lg:flex-[2] card-container h-[600px] lg:h-auto">
                         <FloorPlan floor={activeFloor} />
                     </div>
+
+
                     <div className="flex-1 card-container">
                         <Tabs defaultValue="floor">
-                            <TabsList className="mb-2">
+                            <TabsList className="mb-2 flex flex-wrap">
                                 <TabsTrigger value="floor">Floor layout</TabsTrigger>
                                 <TabsTrigger value="room">Rooms</TabsTrigger>
                                 <TabsTrigger value="control">Controls</TabsTrigger>
                             </TabsList>
+
                             <TabsContent value="floor">
                                 <FloorConfig activeFloor={activeFloor} />
                             </TabsContent>
                             <TabsContent value="room">
-                                <RoomConfig selectedRoom={activeRoom ? activeRoom?.id : undefined} setSelectedRoom={setSelectedRoom} setShowRoomForm={setShowRoomForm} activeFloor={activeFloor} activeRoom={activeRoom} />
+                                <RoomConfig
+                                    selectedRoom={activeRoom ? activeRoom?.id : undefined}
+                                    setSelectedRoom={setSelectedRoom}
+                                    setShowRoomForm={setShowRoomForm}
+                                    activeFloor={activeFloor}
+                                    activeRoom={activeRoom}
+                                />
                             </TabsContent>
                             <TabsContent value="control">
-                                <ControlConfig activeRoom={activeRoom} setSelectedRoom={setSelectedRoom} activeFloor={activeFloor}/>
+                                <ControlConfig
+                                    activeRoom={activeRoom}
+                                    setSelectedRoom={setSelectedRoom}
+                                    activeFloor={activeFloor}
+                                />
                             </TabsContent>
                         </Tabs>
                     </div>
                 </div>
             )}
-
             {showAddFloorForm && (
                 <div className="fixed inset-0 bg-black/40 flex items-center justify-center z-50 p-4">
                     <div className="bg-[var(--color-background)] p-6 rounded-xl shadow-2xl w-full max-w-md space-y-6">
-                        <FloorForm showForm={setShowAddFloorForm}/>
+                        <FloorForm showForm={setShowAddFloorForm} />
                     </div>
                 </div>
             )}
-
-            { showRoomForm && (
+            {showRoomForm && (
                 <div className="fixed inset-0 bg-black/40 flex items-center justify-center z-50 p-4">
                     <div className="bg-[var(--color-background)] p-6 rounded-xl shadow-2xl w-full max-w-md space-y-6">
-                        <RoomForm setSelectedRoom={setSelectedRoom} showForm={setShowRoomForm} floor={activeFloor} room={undefined} />
+                        <RoomForm
+                            setSelectedRoom={setSelectedRoom}
+                            showForm={setShowRoomForm}
+                            floor={activeFloor}
+                            room={undefined}
+                        />
                     </div>
                 </div>
-            )
-
-            }
+            )}
         </div>
+
     )
 }
