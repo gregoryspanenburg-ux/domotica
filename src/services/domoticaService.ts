@@ -2,6 +2,7 @@ import axios from "axios";
 import type {Floor} from "@/model/Floor.ts";
 import type {Control} from "@/model/Control.ts";
 import type {Scene} from "@/model/Scene.ts";
+import type {TimeSlot} from "@/model/TimeSlot.ts";
 
 /*
 *       Floors + rooms
@@ -107,15 +108,34 @@ export async function deleteScene(scene: Scene){
 
 
 
+/*
+*       TimeSlots
+* */
 
+export async function getAllTimeSlots() {
+    const { data: timeSlots } = await axios.get<TimeSlot[]>("/timeSlots");
+    return timeSlots;
+}
 
+export async function getTimeSlotById(timeSlotId: string) {
+    const { data: timeSlot } = await axios.get<TimeSlot>(`/timeSlots/${timeSlotId}`);
+    return timeSlot;
+}
 
+export async function postTimeSlot(timeSlot: TimeSlot) {
+    const { data: addedTimeSlot } = await axios.post("/timeSlots", timeSlot);
+    return addedTimeSlot;
+}
 
+export async function putTimeSlot(timeSlot: TimeSlot) {
+    const { data: updatedTimeSlot } = await axios.put(`/timeSlots/${timeSlot.id}`, timeSlot);
+    return updatedTimeSlot;
+}
 
-
-
-
-
+export async function deleteTimeSlot(timeSlot: TimeSlot) {
+    const { data: deletedTimeSlot } = await axios.delete(`/timeSlots/${timeSlot.id}`);
+    return deletedTimeSlot;
+}
 
 
 

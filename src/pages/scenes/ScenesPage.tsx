@@ -7,8 +7,11 @@ import {useState} from "react";
 import { SceneForm } from "@/components/scene/forms/SceneForm.tsx";
 import {useUser} from "@/context/UserContext.tsx";
 
+interface ScenesPageProps {
+    setTitle: (title: string) => void
+}
 
-export function ScenesPage() {
+export function ScenesPage({setTitle}: ScenesPageProps) {
 
     const {user} = useUser();
     const {scenes, isLoading, isError} = useScenes()
@@ -18,6 +21,7 @@ export function ScenesPage() {
 
     if (isError) return <p>Something went wrong :(</p>
 
+    setTitle("Scenes")
 
     return(
         <div className="w-full h-full p-6">

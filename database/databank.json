@@ -68,7 +68,7 @@
         "temperature": 20
       },
       "value": {
-        "temperature": 20
+        "temperature": 23
       },
       "x": 45.9,
       "y": 12.06,
@@ -118,6 +118,15 @@
       ],
       "isActive": false,
       "isGlobal": false
+    }
+  ],
+  "timeSlots": [
+    {
+      "id": "741ba196-5f34-4bda-ba40-5285984e9c78",
+      "name": "Morning lights",
+      "sceneId": "720ec110-0bf9-4f2f-af73-e7dfb92e9206",
+      "start": "16:52",
+      "end": "17:00"
     }
   ]
 }

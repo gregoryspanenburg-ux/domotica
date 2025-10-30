@@ -9,12 +9,19 @@ import {ControlsPage} from "@/pages/controls/ControlsPage.tsx";
 import {Toaster} from "sonner";
 import { ScenesPage } from "./scenes/ScenesPage";
 import {VoicePage} from "@/pages/voice/VoicePage.tsx";
+import {TimeSlotsPage} from "@/pages/timeslots/TimeSlotsPage.tsx";
+import {useSceneActivation} from "@/hooks/useSceneActivation.ts";
+import {useTimeSlots} from "@/hooks/useTimeSlots.ts";
+import {useScenes} from "@/hooks/useScenes.ts";
+import type {TimeSlot} from "@/model/TimeSlot.ts";
+import type {Scene} from "@/model/Scene.ts";
 
 const routes = {
     houseConfiguration: "house_configuration",
     controls: "controls",
     scenes: "scenes",
     voice: "voice",
+    timeslots: "timeslots"
 }
 
 interface DashboardProps{
@@ -22,11 +29,62 @@ interface DashboardProps{
     setTitle: (title: string) => void
 }
 
+async function checkAndApplyTimeSlots(
+    timeSlots: TimeSlot[] | undefined,
+    scenes: Scene[] | undefined,
+    activateScene: (scene: Scene) => void,
+    deactivateScene: (scene: Scene) => void,
+) {
+
+    const now = new Date();
+    const currentTime = now.getHours().toString().padStart(2, "0") + ":" +
+        now.getMinutes().toString().padStart(2, "0");
+
+    if(timeSlots !== undefined && scenes !== undefined) {
+        for (const slot of timeSlots) {
+            const scene = scenes.find(s => s.id === slot.sceneId);
+            if (!scene) continue;
+
+            if (slot.start <= currentTime && slot.end > currentTime) {
+                if (!scene.isActive) activateScene(scene);
+            } else {
+                if (scene.isActive) deactivateScene(scene);
+            }
+        }
+    }
+
+}
+
 export function Dashboard({showTitle, setTitle}: DashboardProps) {
     const { user } = useUser();
     const navigate = useNavigate();
+    const { activateScene, deactivateScene } = useSceneActivation();
+    const {timeSlots} = useTimeSlots();
+    const {scenes} = useScenes();
 
-    setTitle("Welcome To Domotica!")
+    useEffect(() => {
+        setTitle("Welcome To Domotica!")
+
+        checkAndApplyTimeSlots(
+            timeSlots,
+            scenes,
+            activateScene,
+            deactivateScene
+        );
+
+        const interval = setInterval(() => {
+            console.log("Checken timeslots")
+            checkAndApplyTimeSlots(
+                timeSlots,
+                scenes,
+                activateScene,
+                deactivateScene
+            );
+        }, 60_000);
+
+        return () => clearInterval(interval);
+    }, [activateScene, deactivateScene, scenes, setTitle, timeSlots]);
+
 
     useEffect(() => {
         if (!user) {
@@ -40,7 +98,7 @@ export function Dashboard({showTitle, setTitle}: DashboardProps) {
 
     return (
         <SidebarProvider>
-            <AppSideBar houseConfigurationUrl={routes.houseConfiguration} controlsUrl={routes.controls} scenesUrl={routes.scenes} voiceUrl={routes.voice}/>
+            <AppSideBar houseConfigurationUrl={routes.houseConfiguration} controlsUrl={routes.controls} scenesUrl={routes.scenes} voiceUrl={routes.voice} timeslotsUrl={routes.timeslots}/>
             <div className="w-full flex flex-col">
                 <AppHeader title={showTitle}/>
                 <main className="flex-1">
@@ -49,8 +107,9 @@ export function Dashboard({showTitle, setTitle}: DashboardProps) {
                             <Route path={routes.houseConfiguration} element={<HouseConfiguration setTitle={setTitle}/>}/>
                         }
                         <Route path={routes.controls} element={<ControlsPage setTitle={setTitle}/>}/>
-                        <Route path={routes.scenes} element={<ScenesPage/>}/>
-                        <Route path={routes.voice} element={<VoicePage/>}/>
+                        <Route path={routes.scenes} element={<ScenesPage setTitle={setTitle}/>}/>
+                        <Route path={routes.voice} element={<VoicePage setTitle={setTitle}/>}/>
+                        <Route path={routes.timeslots} element={<TimeSlotsPage setTitle={setTitle}/>}/>
                     </Routes>
                 </main>
             <Toaster/>

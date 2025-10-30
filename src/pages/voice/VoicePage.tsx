@@ -5,9 +5,11 @@ import {useScenes} from "@/hooks/useScenes.ts";
 import {useSceneActivation} from "@/hooks/useSceneActivation.ts";
 import { motion } from "framer-motion";
 
+interface VoicePageProps {
+    setTitle: (title: string) => void
+}
 
-
-export function VoicePage() {
+export function VoicePage({setTitle} : VoicePageProps) {
 
     const {
         transcript,
@@ -50,6 +52,7 @@ export function VoicePage() {
 
     })
 
+    setTitle("Voice Assistant")
 
     if (!browserSupportsSpeechRecognition) {
         return <span>Browser doesn't support speech recognition.</span>;

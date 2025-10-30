@@ -6,7 +6,7 @@ import {
     SidebarMenu, SidebarMenuButton, SidebarMenuItem
 } from "@/components/ui/sidebar.tsx";
 import {SidebarItem} from "@/components/sidebar/SidebarItem.tsx";
-import {Brain, Clapperboard, House, HouseWifi, LogOut, Settings2} from "lucide-react";
+import {Brain, Clapperboard, Clock, House, HouseWifi, LogOut, Settings2} from "lucide-react";
 import {useNavigate} from "react-router";
 import {DarkModeToggle} from "@/components/sidebar/DarkModeToggle.tsx";
 import {useUser} from "@/context/UserContext.tsx";
@@ -16,9 +16,10 @@ interface AppSideBarProps{
     controlsUrl: string,
     scenesUrl: string
     voiceUrl: string,
+    timeslotsUrl: string
 }
 
-export function AppSideBar({houseConfigurationUrl, controlsUrl, scenesUrl, voiceUrl}: AppSideBarProps){
+export function AppSideBar({houseConfigurationUrl, controlsUrl, scenesUrl, voiceUrl, timeslotsUrl}: AppSideBarProps){
     const navigate = useNavigate();
     const {user} = useUser()
 
@@ -46,7 +47,7 @@ export function AppSideBar({houseConfigurationUrl, controlsUrl, scenesUrl, voice
                             }
                             <SidebarItem title="Controls" navigateTo={`/dashboard/${controlsUrl}`} icon={<Settings2 />}/>
                             <SidebarItem title="Scenes" navigateTo={`/dashboard/${scenesUrl}`} icon={<Clapperboard />}/>
-                            <SidebarItem title="Voice Assistant" navigateTo={`/dashboard/${voiceUrl}`} icon={<Brain />}/>
+                            <SidebarItem title="Timeslots" navigateTo={`/dashboard/${timeslotsUrl}`} icon={<Clock />}/>
 
                         </SidebarMenu>
                     </SidebarContent>
@@ -55,6 +56,7 @@ export function AppSideBar({houseConfigurationUrl, controlsUrl, scenesUrl, voice
                     <SidebarGroupLabel>Utility</SidebarGroupLabel>
                     <SidebarContent>
                         <SidebarMenu>
+                            <SidebarItem title="Voice Assistant" navigateTo={`/dashboard/${voiceUrl}`} icon={<Brain />}/>
                             <SidebarMenuItem>
                                 <SidebarMenuButton asChild>
                                     <DarkModeToggle/>
