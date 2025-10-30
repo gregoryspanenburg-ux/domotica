@@ -8,11 +8,13 @@ import {useEffect} from "react";
 import {ControlsPage} from "@/pages/controls/ControlsPage.tsx";
 import {Toaster} from "sonner";
 import { ScenesPage } from "./scenes/ScenesPage";
+import {VoicePage} from "@/pages/voice/VoicePage.tsx";
 
 const routes = {
     houseConfiguration: "house_configuration",
     controls: "controls",
     scenes: "scenes",
+    voice: "voice",
 }
 
 interface DashboardProps{
@@ -38,7 +40,7 @@ export function Dashboard({showTitle, setTitle}: DashboardProps) {
 
     return (
         <SidebarProvider>
-            <AppSideBar houseConfigurationUrl={routes.houseConfiguration} controlsUrl={routes.controls} scenesUrl={routes.scenes} />
+            <AppSideBar houseConfigurationUrl={routes.houseConfiguration} controlsUrl={routes.controls} scenesUrl={routes.scenes} voiceUrl={routes.voice}/>
             <div className="w-full flex flex-col">
                 <AppHeader title={showTitle}/>
                 <main className="flex-1">
@@ -48,6 +50,7 @@ export function Dashboard({showTitle, setTitle}: DashboardProps) {
                         }
                         <Route path={routes.controls} element={<ControlsPage setTitle={setTitle}/>}/>
                         <Route path={routes.scenes} element={<ScenesPage/>}/>
+                        <Route path={routes.voice} element={<VoicePage/>}/>
                     </Routes>
                 </main>
             <Toaster/>

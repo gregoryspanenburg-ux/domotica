@@ -20,7 +20,7 @@ export function ScenesPage() {
 
 
     return(
-        <div className="w-full h-[calc(100vh-4rem)] p-6">
+        <div className="w-full h-full p-6">
             <ScrollArea className="h-full w-full rounded-lg bg-[var(--card)] p-6">
                 <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-6">
                     { user?.role === "admin" &&

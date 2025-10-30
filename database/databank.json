@@ -78,7 +78,7 @@
   "scenes": [
     {
       "id": "720ec110-0bf9-4f2f-af73-e7dfb92e9206",
-      "name": "Livingroom lights",
+      "name": "Living room lights",
       "description": "",
       "image": "",
       "controls": [
@@ -104,7 +104,7 @@
     },
     {
       "id": "93fecfed-b2b1-4563-8af2-f7ef3e147049",
-      "name": "Livingroom noice and hot",
+      "name": "Living room noice and hot",
       "description": "",
       "image": "https://aamasonry.ca/wp-content/uploads/2024/10/large-stone-fireplace.jpg",
       "controls": [
