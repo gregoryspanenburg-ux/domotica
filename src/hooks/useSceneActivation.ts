@@ -14,8 +14,6 @@ export function useSceneActivation() {
             if (!control) return
 
             control.value = cs.value
-
-
             updateControl(control)
         })
         scene.isActive = true;

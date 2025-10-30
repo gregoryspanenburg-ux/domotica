@@ -35,24 +35,29 @@ async function checkAndApplyTimeSlots(
     activateScene: (scene: Scene) => void,
     deactivateScene: (scene: Scene) => void,
 ) {
+    if (!timeSlots || !scenes) return;
 
     const now = new Date();
     const currentTime = now.getHours().toString().padStart(2, "0") + ":" +
         now.getMinutes().toString().padStart(2, "0");
 
-    if(timeSlots !== undefined && scenes !== undefined) {
-        for (const slot of timeSlots) {
-            const scene = scenes.find(s => s.id === slot.sceneId);
-            if (!scene) continue;
+    const activeSlots = timeSlots.filter(slot => slot.start <= currentTime && slot.end > currentTime);
 
-            if (slot.start <= currentTime && slot.end > currentTime) {
-                if (!scene.isActive) activateScene(scene);
-            } else {
-                if (scene.isActive) deactivateScene(scene);
-            }
-        }
+    if (activeSlots.length === 0) return;
+
+    for (const slot of activeSlots) {
+        const scene = scenes.find(s => s.id === slot.sceneId);
+        if (!scene) continue;
+
+        if (!scene.isActive) activateScene(scene);
     }
 
+    scenes.forEach(scene => {
+        const inActiveSlot = activeSlots.some(slot => slot.sceneId === scene.id);
+        if (!inActiveSlot && scene.isActive) {
+            deactivateScene(scene);
+        }
+    });
 }
 
 export function Dashboard({showTitle, setTitle}: DashboardProps) {
