@@ -36,7 +36,6 @@ export function ControlMapFloorPlan({ floor }: ControlMapFloorPlanProps) {
                 </div>
             )}
 
-            {/* Conditional rendering van form */}
             {activeControl && (
                 <div className="fixed inset-0 bg-black/40 flex items-center justify-center z-50 p-4">
                     <div className="bg-[var(--color-background)] p-6 rounded-xl shadow-2xl w-full max-w-md space-y-6">

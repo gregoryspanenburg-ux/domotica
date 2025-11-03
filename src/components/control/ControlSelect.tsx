@@ -22,7 +22,7 @@ export function ControlSelect({controls, setSelectedControl}: ControlSelectProps
                 </NativeSelect>
             }
             { !(controls?.length > 0) &&
-                <p className="text-sm text-gray-500">Click inside a room to add a control at that location.</p>
+                <p className="text-sm text-gray-500">Click anywhere in a room to add a control</p>
             }
         </div>
 

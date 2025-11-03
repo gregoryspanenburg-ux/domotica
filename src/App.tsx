@@ -21,10 +21,7 @@ declare global {
 window.__TANSTACK_QUERY_CLIENT__ = queryClient;
 
 function App() {
-
-
-
-    const [showTitle, setTitle] = useState("Welcome To Domotica!");
+    const [showTitle, setTitle] = useState("");
 
     return (
         <ThemeProvider defaultTheme="light" storageKey="vite-uit-theme">

@@ -21,10 +21,13 @@ export function ControlConfig({setSelectedRoom, activeFloor, activeRoom}: Contro
 
     return(
         <div>
-            <div className="flex gap-5">
+            <div className="flex gap-5 items-center">
                 <RoomSelect selectedRoom={activeRoom?.id} setSelectedRoom={setSelectedRoom} activeFloor={activeFloor} setSelectedControl={setSelectedControl}/>
                 { activeRoom &&
                     <ControlSelect controls={controlsOfRoom ? controlsOfRoom : new Array<Control>()} setSelectedControl={setSelectedControl}/>
+                }
+                { !activeRoom &&
+                    <p className="text-sm text-gray-500">To add a room, go to the Rooms tab.</p>
                 }
             </div>
 

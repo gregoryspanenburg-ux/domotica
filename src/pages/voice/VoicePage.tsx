@@ -22,13 +22,17 @@ export function VoicePage({setTitle} : VoicePageProps) {
     const {activateScene, deactivateScene} = useSceneActivation()
 
     useEffect(() => {
+        setTitle("Voice Assistant")
+    }, [setTitle])
+
+    useEffect(() => {
         if(!listening && transcript.length > 1) {
             const voiceArguments = transcript?.split(" ")
             const command = voiceArguments[0]
             const argument = voiceArguments?.splice(1,voiceArguments?.length).toString().replaceAll(",", " ")
 
             if(command === "activate"){
-                const sceneToActiate = scenes?.find((scene) => scene.name.toLowerCase() === argument.toLowerCase())
+                const sceneToActiate = scenes?.find((scene) => scene.name.toLowerCase().replaceAll(" ","") === argument.toLowerCase().replaceAll(" ", ""))
 
                 if(sceneToActiate != undefined) {
                     activateScene(sceneToActiate)
@@ -37,7 +41,7 @@ export function VoicePage({setTitle} : VoicePageProps) {
                     speak(`Could not find scene ${argument}`)
                 }
             } else if(command === "deactivate"){
-                const sceneToDeactivate = scenes?.find((scene) => scene.name.toLowerCase() === argument.toLowerCase())
+                const sceneToDeactivate = scenes?.find((scene) => scene.name.toLowerCase().replaceAll(" ","") === argument.toLowerCase().replaceAll(" ", ""))
 
                 if(sceneToDeactivate != undefined) {
                     deactivateScene(sceneToDeactivate)
@@ -86,7 +90,7 @@ export function VoicePage({setTitle} : VoicePageProps) {
                 </motion.p>
 
                 <div className="absolute bottom-6 text-gray-500 text-xs">
-                    <p>To activate scene say: "activate [scene name]"</p>
+                    <p>To (de)activate scene say: "(de)activate [scene name]"</p>
                 </div>
             </div>
         </div>

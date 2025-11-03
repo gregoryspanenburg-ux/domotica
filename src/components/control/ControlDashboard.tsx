@@ -14,9 +14,7 @@ export function ControlDashboard({controls}: ControlDashboardProps) {
 
     const [showSelectedRoom, setSelectedRoom] = useState("")
 
-    const controlsToDisplay = showSelectedRoom !== ""
-        ? controls.filter(control => control.roomId === showSelectedRoom)
-        : controls;
+    const controlsToDisplay = showSelectedRoom !== "" ? controls.filter(control => control.roomId === showSelectedRoom) : controls;
 
 
     return (
@@ -41,7 +39,7 @@ export function ControlDashboard({controls}: ControlDashboardProps) {
 
                 <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-6">
                     {controlsToDisplay?.length === 0 ? (
-                        <p className="text-center text-gray-500 w-full col-span-full">No controls found.</p>
+                        <p className="text-center text-gray-500 w-full col-span-full">Want to add a control? Head over to House Configuration and click on a floor plan.</p>
                     ) : (
                         controlsToDisplay?.map((control) => (
                                 <ControlCard control={control}/>

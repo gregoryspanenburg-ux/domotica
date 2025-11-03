@@ -3,7 +3,7 @@ import { useTimeSlots } from "@/hooks/useTimeSlots.ts";
 import { LoadingScreen } from "@/components/LoadingScreen.tsx";
 import { TimeSlotCard } from "@/components/timeslot/TimeSlotCard.tsx";
 import { AddTimeSlotCard } from "@/components/timeslot/AddTimeSlotCard.tsx";
-import { useState } from "react";
+import {useEffect, useState} from "react";
 import { useUser } from "@/context/UserContext.tsx";
 import {TimeSlotForm} from "@/components/timeslot/TimeSlotForm.tsx";
 import {useScenes} from "@/hooks/useScenes.ts";
@@ -18,7 +18,10 @@ export function TimeSlotsPage({setTitle} :TimeSlotsPageProps) {
     const { timeSlots, isLoading, isError } = useTimeSlots();
     const [showAddTimeSlotForm, setShowAddTimeSlotForm] = useState(false);
 
-    setTitle("Time Slots")
+    useEffect(() => {
+        setTitle("Time slots")
+    }, [setTitle])
+
 
     if (isLoading) return <LoadingScreen />;
     if (isError) return <p>Something went wrong :(</p>;

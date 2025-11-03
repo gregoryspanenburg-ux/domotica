@@ -1,5 +1,5 @@
 import {useFloors} from "@/hooks/useFloors.ts";
-import {useState} from "react";
+import {useEffect, useState} from "react";
 import FloorForm from "@/components/floor/FloorForm.tsx";
 import type {Floor} from "@/model/Floor.ts";
 import "../../components/customerStyling/cardContainer.scss";
@@ -32,7 +32,10 @@ export function HouseConfiguration({setTitle}: HouseConfigurationProps){
     const [showRoomForm, setShowRoomForm] = useState(false)
     const [showSelectedRoom, setSelectedRoom] = useState("")
 
-    setTitle("House Configuration")
+    useEffect(() => {
+        setTitle("House Configuration")
+    }, [setTitle])
+
 
     const activeFloor: Floor | undefined = floors?.find(floor => floor.id === showCurrentFloor)
     const activeRoom: Room | undefined = activeFloor?.rooms.find(room => room.id === showSelectedRoom)
