@@ -24,7 +24,7 @@ const formSchema = z.object({
 }).refine(
     (data) => {
         if (data.type !== "lock") return true;
-        return ((data.y <= 10 || data.y >= 90) || (data.x <= 10 || data.x >= 90));
+        return ((data.y <= 10 || data.y >= 80) || (data.x <= 10 || data.x >= 90));
     },
     {
         message:
@@ -94,23 +94,23 @@ export default function ControlForm({
             case "light":
                 return {on: false, brightness: 100}
             case "heating":
-                return {temperature: 20}
+                return {temperature: 16}
             case "lock":
                 return {locked: true}
             case "audio":
-                return {playlist: "", volume: 50}
+                return {playlist: "", volume: 0}
             default:
                 throw new Error("Unknown control type: " + type)
         }
     }
 
-    function controlAlreadyPresent(type: string) {
-        return (controlsOfRoom?.find(c => c.type === type) != null)
+    function controlAlreadyPresent(control: Control) {
+        return (controlsOfRoom?.filter(c => c.id !== control.id).find(c => c.type === control.type) != null)
     }
 
     function existingControlValidation(updatedControl: Control) {
         if (updatedControl.type === "heating") {
-            if (controlAlreadyPresent("heating")) {
+            if (controlAlreadyPresent(updatedControl)) {
                 toast.error("Heating control already present", {
                         description: "One room cannot have two heating controls at the same time",
                     }
@@ -118,7 +118,7 @@ export default function ControlForm({
                 return true;
             }
         } else if (updatedControl.type === "audio") {
-            if (controlAlreadyPresent("audio")) {
+            if (controlAlreadyPresent(updatedControl)) {
                 toast.error("Audio control already present", {
                         description: "One room cannot have two audio controls at the same time",
                     }

@@ -30,7 +30,7 @@ export function TimeSlotsPage({setTitle} :TimeSlotsPageProps) {
         <div className="w-full h-full p-6">
             <ScrollArea className="h-full w-full rounded-lg bg-[var(--card)] p-6">
                 <div className="flex flex-col gap-6 overflow-x-auto py-2">
-                    {timeSlots?.map((slot) => (
+                    {timeSlots?.sort((slot1, slot2) => (slot1.start > slot2.start ? -1 : 1)).map((slot) => (
                         <TimeSlotCard key={slot.id} timeSlot={slot} />
                     ))}
 

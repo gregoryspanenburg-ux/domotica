@@ -2,7 +2,6 @@ import {useFloors} from "@/hooks/useFloors.ts";
 import {useEffect, useState} from "react";
 import FloorForm from "@/components/floor/FloorForm.tsx";
 import type {Floor} from "@/model/Floor.ts";
-import "../../components/customerStyling/cardContainer.scss";
 import FloorConfig from "@/components/floor/FloorConfig.tsx";
 import {FloorNav} from "@/components/floor/FloorNav.tsx";
 import { FloorPlan } from "@/components/floor/FloorPlan";

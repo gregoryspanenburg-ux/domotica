@@ -5,6 +5,7 @@ import { TimeSlotForm } from "@/components/timeslot/TimeSlotForm.tsx";
 import { useScenes } from "@/hooks/useScenes.ts";
 import {useDeleteTimeSlot} from "@/hooks/useTimeSlots.ts";
 import {toast} from "sonner";
+import {useUser} from "@/context/UserContext.tsx";
 
 interface TimeSlotCardProps {
     timeSlot: TimeSlot;
@@ -14,6 +15,7 @@ export function TimeSlotCard({ timeSlot }: TimeSlotCardProps) {
     const { scenes } = useScenes();
     const [showUpdateForm, setShowUpdateForm] = useState(false);
     const {deleteTimeSlot} = useDeleteTimeSlot();
+    const {user} = useUser();
 
 
     return (
@@ -26,27 +28,30 @@ export function TimeSlotCard({ timeSlot }: TimeSlotCardProps) {
                 </p>
             </div>
 
-            <div className="flex gap-2 mt-3">
-                <Button
-                    variant="secondary"
-                    size="sm"
-                    onClick={() => setShowUpdateForm(true)}
-                >
-                    Edit
-                </Button>
-                <Button
-                    variant="destructive"
-                    size="sm"
-                    onClick={() => {
-                        toast.success("Timeslot deleted",{
-                            description: `Timeslot ${timeSlot.name} has been deleted successfully!`
-                        })
-                        deleteTimeSlot(timeSlot)
-                    }}
-                >
-                    Delete
-                </Button>
-            </div>
+            {user?.role == 'admin' &&
+                <div className="flex gap-2 mt-3">
+
+                    <Button
+                        variant="secondary"
+                        size="sm"
+                        onClick={() => setShowUpdateForm(true)}
+                    >
+                        Edit
+                    </Button>
+                    <Button
+                        variant="destructive"
+                        size="sm"
+                        onClick={() => {
+                            toast.success("Timeslot deleted",{
+                                description: `Timeslot ${timeSlot.name} has been deleted successfully!`
+                            })
+                            deleteTimeSlot(timeSlot)
+                        }}
+                    >
+                        Delete
+                    </Button>
+                </div>
+            }
 
             {showUpdateForm && (
                 <div className="fixed inset-0 bg-black/40 flex items-center justify-center z-50 p-4">

@@ -56,11 +56,11 @@ export function SceneControlForm({ scene, closeForm }: SceneControlFormProps) {
             case "light":
                 return { on: false, brightness: 100 } as LightValue
             case "heating":
-                return { temperature: 20 } as HeatingValue
+                return { temperature: 16 } as HeatingValue
             case "lock":
                 return { locked: true } as LockValue
             case "audio":
-                return { playlist: "", volume: 50 } as AudioValue
+                return { playlist: "", volume: 0 } as AudioValue
         }
     }
 
@@ -95,7 +95,7 @@ export function SceneControlForm({ scene, closeForm }: SceneControlFormProps) {
         <form onSubmit={form.handleSubmit(handleSubmit)} className="space-y-4 p-1 w-full  flex flex-col flex-1 overflow-hidden">
             <div className="rounded-lg border border-border bg-card p-2 flex-1 overflow-y-auto">
                 <div className="space-y-4">
-                    {controls?.map((control) => {
+                    {controls?.sort((c1, c2) => c1.type > c2.type ? 1 : -1).map((control) => {
                         const idx = selectedControls.findIndex(c => c.controlId === control.id)
                         const isSelected = idx !== -1
                         const controlValue = isSelected ? selectedControls[idx].value : getDefaultValue(control)

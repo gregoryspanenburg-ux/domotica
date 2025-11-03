@@ -10,38 +10,112 @@
       "description": "",
       "rooms": [
         {
-          "id": "5a83976e-07a4-4ee5-abac-f3368008b813",
+          "id": "626e604e-49d2-4dfc-8231-ad300c31f224",
           "name": "Livingroom",
           "width": 6,
           "height": 6,
           "x": 0,
           "y": 0,
-          "description": ""
+          "description": "The livingroom :D"
         },
         {
-          "id": "a32bfee2-f61c-48a3-830c-7fa16218a4c8",
+          "id": "cda582b5-5f7b-40a6-ac0d-4896e0d3cd91",
           "name": "Entrance Hall",
           "width": 4,
-          "height": 2,
+          "height": 4,
           "x": 6,
-          "y": 4,
+          "y": 2,
           "description": ""
         },
         {
-          "id": "86e04d8c-ac08-48d2-b64b-258df419ded2",
-          "name": "Kitchen",
+          "id": "c88f1cb5-6b64-41cf-b421-7c8781aaaf22",
+          "name": "Storage Room",
           "width": 4,
-          "height": 4,
+          "height": 2,
           "x": 6,
           "y": 0,
           "description": ""
         },
         {
-          "id": "a163b9a2-df9c-4afb-87ec-bdfeeb56d9a8",
-          "name": "Garage",
-          "width": 5,
+          "id": "b7f453d3-c393-4476-966e-e2e46200a997",
+          "name": "Kitchen",
+          "width": 3,
           "height": 6,
           "x": 10,
+          "y": 0,
+          "description": ""
+        },
+        {
+          "id": "beed3977-604f-41c4-89de-594761eb716c",
+          "name": "Toilet",
+          "width": 2,
+          "height": 3,
+          "x": 13,
+          "y": 0,
+          "description": ""
+        },
+        {
+          "id": "4348a6e5-54b5-4849-8a5f-9aefc755c08f",
+          "name": "Laundry Room",
+          "width": 2,
+          "height": 3,
+          "x": 13,
+          "y": 3,
+          "description": ""
+        }
+      ]
+    },
+    {
+      "id": "6a0412bd-fbae-4ad9-aad5-c95b39fd7c6f",
+      "name": "Upstairs",
+      "width": 10,
+      "height": 6,
+      "x": 5,
+      "y": 0,
+      "description": "",
+      "rooms": [
+        {
+          "id": "f5052274-4a47-43f8-bdec-8779bded1e3b",
+          "name": "Bedroom #1",
+          "width": 5,
+          "height": 3,
+          "x": 0,
+          "y": 0,
+          "description": ""
+        },
+        {
+          "id": "e45ff2e8-436d-49d6-aca2-dc847029b5bf",
+          "name": "Bedroom #2",
+          "width": 5,
+          "height": 3,
+          "x": 0,
+          "y": 3,
+          "description": ""
+        },
+        {
+          "id": "fd3f55ef-8943-459d-9694-09df08e4aff3",
+          "name": "Hallway",
+          "width": 2,
+          "height": 6,
+          "x": 5,
+          "y": 0,
+          "description": ""
+        },
+        {
+          "id": "7541854e-8bc6-48a2-a718-71f9980ff585",
+          "name": "Bathroom",
+          "width": 3,
+          "height": 3,
+          "x": 7,
+          "y": 3,
+          "description": ""
+        },
+        {
+          "id": "31560414-ff32-4d2f-8331-ab5aee6bd8d4",
+          "name": "Office",
+          "width": 3,
+          "height": 3,
+          "x": 7,
           "y": 0,
           "description": ""
         }
@@ -50,113 +124,27 @@
   ],
   "controls": [
     {
-      "id": "2bb470e5-bd46-4834-b5f8-140af03cb724",
-      "roomId": "5a83976e-07a4-4ee5-abac-f3368008b813",
-      "name": "Livingroom light #1",
-      "type": "light",
-      "upc": "156489489984",
-      "defaultValue": {
-        "on": false,
-        "brightness": 100
-      },
-      "value": {
-        "on": false,
-        "brightness": 100
-      },
-      "x": 21.59,
-      "y": 43.75,
-      "description": ""
-    },
-    {
-      "id": "083be3bf-85a5-4e82-81da-1a3d293cf118",
-      "roomId": "5a83976e-07a4-4ee5-abac-f3368008b813",
-      "name": "Livingroom light #2",
-      "type": "light",
-      "upc": "65161651651",
-      "defaultValue": {
-        "on": false,
-        "brightness": 100
-      },
-      "value": {
-        "on": false,
-        "brightness": 100
-      },
-      "x": 73.73,
-      "y": 45.54,
-      "description": ""
-    },
-    {
-      "id": "1a50536e-5bcb-411d-beca-c68c2e0d9672",
-      "roomId": "5a83976e-07a4-4ee5-abac-f3368008b813",
-      "name": "Livingroom door",
-      "type": "lock",
-      "upc": "1561651561",
-      "defaultValue": {
-        "locked": true
-      },
-      "value": {
-        "locked": true
-      },
-      "x": 95.67,
-      "y": 85.46,
-      "description": ""
-    },
-    {
-      "id": "f58e30fb-aa8c-4342-9869-461c918db966",
-      "roomId": "5a83976e-07a4-4ee5-abac-f3368008b813",
-      "name": "Livingroom heating",
-      "type": "heating",
-      "upc": "651561651",
-      "defaultValue": {
-        "temperature": 20
-      },
-      "value": {
-        "temperature": 20
-      },
-      "x": 24.47,
-      "y": 90.85,
-      "description": ""
-    },
-    {
-      "id": "cf477867-6afb-43b3-8c94-fb5d6da6ce8d",
-      "roomId": "5a83976e-07a4-4ee5-abac-f3368008b813",
-      "name": "Livingroom Stereo",
-      "type": "audio",
-      "upc": "161651561",
-      "defaultValue": {
-        "playlist": "",
-        "volume": 50
-      },
-      "value": {
-        "playlist": "",
-        "volume": 50
-      },
-      "x": 48.56,
-      "y": 3.83,
-      "description": ""
-    },
-    {
-      "id": "70e4d999-316a-4640-a5e2-7234993092e1",
-      "roomId": "a32bfee2-f61c-48a3-830c-7fa16218a4c8",
+      "id": "bd66313d-155b-41ab-8a0f-668f1410562b",
+      "roomId": "cda582b5-5f7b-40a6-ac0d-4896e0d3cd91",
       "name": "Frontdoor",
       "type": "lock",
-      "upc": "651651651",
+      "upc": "012345678910",
       "defaultValue": {
         "locked": true
       },
       "value": {
         "locked": true
       },
-      "x": 42.99,
-      "y": 90,
+      "x": 10.63,
+      "y": 86.9,
       "description": ""
     },
     {
-      "id": "c396aa97-5707-42ff-9d71-c6a2d630524c",
-      "roomId": "86e04d8c-ac08-48d2-b64b-258df419ded2",
-      "name": "Kitchen light #1",
+      "id": "70b54dbd-1eba-49c7-80fe-d10e08722563",
+      "roomId": "cda582b5-5f7b-40a6-ac0d-4896e0d3cd91",
+      "name": "Entrance Hall Light",
       "type": "light",
-      "upc": "651651651651",
+      "upc": "012345678911",
       "defaultValue": {
         "on": false,
         "brightness": 100
@@ -165,64 +153,50 @@
         "on": false,
         "brightness": 100
       },
-      "x": 44.07,
-      "y": 31.99,
+      "x": 44.61,
+      "y": 30,
       "description": ""
     },
     {
-      "id": "c5fddba7-49ff-47b5-953c-5d0d48d06be4",
-      "roomId": "86e04d8c-ac08-48d2-b64b-258df419ded2",
-      "name": "Kitchen heating",
-      "type": "heating",
-      "upc": "516515616515",
+      "id": "5577cc69-7e83-4cfb-94b1-d1c26e2bdb21",
+      "roomId": "c88f1cb5-6b64-41cf-b421-7c8781aaaf22",
+      "name": "Storage Room Light",
+      "type": "light",
+      "upc": "012345678920",
       "defaultValue": {
-        "temperature": 20
+        "on": false,
+        "brightness": 100
       },
       "value": {
-        "temperature": 20
+        "on": false,
+        "brightness": 100
       },
-      "x": 47.3,
-      "y": 82.69,
+      "x": 45,
+      "y": 15,
       "description": ""
     },
     {
-      "id": "a0098873-4fc2-453b-8f0b-532b86a3fce6",
-      "roomId": "86e04d8c-ac08-48d2-b64b-258df419ded2",
-      "name": "Kitchen door #1",
+      "id": "51c80375-fef3-4869-bb2f-26ad6e9d02b4",
+      "roomId": "626e604e-49d2-4dfc-8231-ad300c31f224",
+      "name": "Livingroom door",
       "type": "lock",
-      "upc": "5161561651",
+      "upc": "012345678930",
       "defaultValue": {
         "locked": true
       },
       "value": {
         "locked": true
       },
-      "x": 23.03,
-      "y": 90,
+      "x": 90.63,
+      "y": 85.74,
       "description": ""
     },
     {
-      "id": "7ff2c547-9739-424f-8b6c-ff5f89aa28f5",
-      "roomId": "86e04d8c-ac08-48d2-b64b-258df419ded2",
-      "name": "Kitchen door #2",
-      "type": "lock",
-      "upc": "651651651651",
-      "defaultValue": {
-        "locked": true
-      },
-      "value": {
-        "locked": true
-      },
-      "x": 2.54,
-      "y": 41.7,
-      "description": ""
-    },
-    {
-      "id": "2b67ab11-750f-4b25-a0cd-1dd208d213f4",
-      "roomId": "a163b9a2-df9c-4afb-87ec-bdfeeb56d9a8",
-      "name": "Garage Light #1",
+      "id": "82244ae3-0744-4dc1-9524-170c5aa36ea2",
+      "roomId": "626e604e-49d2-4dfc-8231-ad300c31f224",
+      "name": "Livingroom Light #1",
       "type": "light",
-      "upc": "156615156",
+      "upc": "012345678932",
       "defaultValue": {
         "on": false,
         "brightness": 100
@@ -231,16 +205,16 @@
         "on": false,
         "brightness": 100
       },
-      "x": 45.9,
-      "y": 16.06,
+      "x": 16.92,
+      "y": 46.55,
       "description": ""
     },
     {
-      "id": "e61103c3-4090-4838-8917-e49b255832aa",
-      "roomId": "a163b9a2-df9c-4afb-87ec-bdfeeb56d9a8",
-      "name": "Garage Light #2",
+      "id": "85967bd6-d1e0-4e1e-86f1-53aac58d8bb2",
+      "roomId": "626e604e-49d2-4dfc-8231-ad300c31f224",
+      "name": "Livingroom Light #2",
       "type": "light",
-      "upc": "156561156156",
+      "upc": "012345678933",
       "defaultValue": {
         "on": false,
         "brightness": 100
@@ -249,16 +223,16 @@
         "on": false,
         "brightness": 100
       },
-      "x": 49.35,
-      "y": 40.51,
+      "x": 79.13,
+      "y": 49.07,
       "description": ""
     },
     {
-      "id": "3f02a3ac-20a1-43f7-a3d5-843a8465fb67",
-      "roomId": "a163b9a2-df9c-4afb-87ec-bdfeeb56d9a8",
-      "name": "Garage Ligth #3",
+      "id": "6d1c2ff7-8bfa-4a23-b519-0ccd2ea484d6",
+      "roomId": "626e604e-49d2-4dfc-8231-ad300c31f224",
+      "name": "Livingroom Light #3",
       "type": "light",
-      "upc": "165156615156",
+      "upc": "012345678934",
       "defaultValue": {
         "on": false,
         "brightness": 100
@@ -268,69 +242,649 @@
         "brightness": 100
       },
       "x": 48.92,
-      "y": 74.67,
+      "y": 28.21,
       "description": ""
     },
     {
-      "id": "4f4df7c5-6039-4b50-b814-edff637b3f85",
-      "roomId": "a163b9a2-df9c-4afb-87ec-bdfeeb56d9a8",
-      "name": "Garage Door",
+      "id": "8db671aa-72b8-4e27-84db-b98a4dbf70f2",
+      "roomId": "b7f453d3-c393-4476-966e-e2e46200a997",
+      "name": "Kitchen Door",
       "type": "lock",
-      "upc": "651651561",
+      "upc": "012345678940",
       "defaultValue": {
         "locked": true
       },
       "value": {
         "locked": true
       },
-      "x": 47.63,
-      "y": 95.89,
+      "x": 6.49,
+      "y": 84.67,
+      "description": ""
+    },
+    {
+      "id": "9394c555-fd7d-491b-a8c0-f5d2cc33f807",
+      "roomId": "b7f453d3-c393-4476-966e-e2e46200a997",
+      "name": "Kitchen Light #1",
+      "type": "light",
+      "upc": "012345678941",
+      "defaultValue": {
+        "on": false,
+        "brightness": 100
+      },
+      "value": {
+        "on": false,
+        "brightness": 100
+      },
+      "x": 47.48,
+      "y": 70.64,
+      "description": ""
+    },
+    {
+      "id": "9ee4ad2a-7fd8-41af-b803-bb0cd0ec1788",
+      "roomId": "b7f453d3-c393-4476-966e-e2e46200a997",
+      "name": "Kitchen Light #2",
+      "type": "light",
+      "upc": "012345678942",
+      "defaultValue": {
+        "on": false,
+        "brightness": 100
+      },
+      "value": {
+        "on": false,
+        "brightness": 100
+      },
+      "x": 48.92,
+      "y": 31.45,
+      "description": ""
+    },
+    {
+      "id": "f18a9466-5b93-4536-afb2-baae80dcf514",
+      "roomId": "beed3977-604f-41c4-89de-594761eb716c",
+      "name": "Toilet Light",
+      "type": "light",
+      "upc": "01234578961",
+      "defaultValue": {
+        "on": false,
+        "brightness": 100
+      },
+      "value": {
+        "on": false,
+        "brightness": 100
+      },
+      "x": 44.61,
+      "y": 26.92,
+      "description": ""
+    },
+    {
+      "id": "7010e811-9b44-4b47-80de-f30a5b0a8058",
+      "roomId": "4348a6e5-54b5-4849-8a5f-9aefc755c08f",
+      "name": "Laundry Room Light",
+      "type": "light",
+      "upc": "012345678970",
+      "defaultValue": {
+        "on": false,
+        "brightness": 100
+      },
+      "value": {
+        "on": false,
+        "brightness": 100
+      },
+      "x": 39.21,
+      "y": 80.14,
+      "description": ""
+    },
+    {
+      "id": "a8c063a5-78d4-4102-a611-02cc14e0454a",
+      "roomId": "fd3f55ef-8943-459d-9694-09df08e4aff3",
+      "name": "Hallway Light #1",
+      "type": "light",
+      "upc": "012345678900",
+      "defaultValue": {
+        "on": false,
+        "brightness": 100
+      },
+      "value": {
+        "on": false,
+        "brightness": 100
+      },
+      "x": 43.53,
+      "y": 23.54,
+      "description": ""
+    },
+    {
+      "id": "4115a7ba-3877-4b66-a1e2-85155dcb7aa6",
+      "roomId": "fd3f55ef-8943-459d-9694-09df08e4aff3",
+      "name": "Hallway Light #2",
+      "type": "light",
+      "upc": "012345678901",
+      "defaultValue": {
+        "on": false,
+        "brightness": 100
+      },
+      "value": {
+        "on": false,
+        "brightness": 100
+      },
+      "x": 44.61,
+      "y": 71.72,
+      "description": ""
+    },
+    {
+      "id": "a3ffd8b7-7a17-423b-9364-e0a5149f58bf",
+      "roomId": "c88f1cb5-6b64-41cf-b421-7c8781aaaf22",
+      "name": "Storage Room door",
+      "type": "lock",
+      "upc": "012345678921",
+      "defaultValue": {
+        "locked": true
+      },
+      "value": {
+        "locked": true
+      },
+      "x": 10,
+      "y": 73.09,
+      "description": ""
+    },
+    {
+      "id": "a424e05c-ce1f-4234-b655-b0fc5d30339c",
+      "roomId": "f5052274-4a47-43f8-bdec-8779bded1e3b",
+      "name": "Bedroom #1 Door",
+      "type": "lock",
+      "upc": "012345678971",
+      "defaultValue": {
+        "locked": true
+      },
+      "value": {
+        "locked": true
+      },
+      "x": 90,
+      "y": 75,
+      "description": ""
+    },
+    {
+      "id": "086ae83f-ac24-48da-aa6e-26af213baeab",
+      "roomId": "e45ff2e8-436d-49d6-aca2-dc847029b5bf",
+      "name": "Bedroom #2 Door",
+      "type": "lock",
+      "upc": "012345678982",
+      "defaultValue": {
+        "locked": true
+      },
+      "value": {
+        "locked": true
+      },
+      "x": 90,
+      "y": 10,
+      "description": ""
+    },
+    {
+      "id": "68a437d0-b0ab-4065-b9f5-4d19d051bfc3",
+      "roomId": "31560414-ff32-4d2f-8331-ab5aee6bd8d4",
+      "name": "Office Door",
+      "type": "lock",
+      "upc": "012345678904",
+      "defaultValue": {
+        "locked": true
+      },
+      "value": {
+        "locked": true
+      },
+      "x": 0,
+      "y": 70,
+      "description": ""
+    },
+    {
+      "id": "4c974291-9294-4c2b-8166-e015b58766b1",
+      "roomId": "31560414-ff32-4d2f-8331-ab5aee6bd8d4",
+      "name": "Office Light",
+      "type": "light",
+      "upc": "012345678906",
+      "defaultValue": {
+        "on": false,
+        "brightness": 100
+      },
+      "value": {
+        "on": false,
+        "brightness": 100
+      },
+      "x": 42.45,
+      "y": 20,
+      "description": ""
+    },
+    {
+      "id": "ea3e8d77-05c6-4ad5-892c-795c27154011",
+      "roomId": "31560414-ff32-4d2f-8331-ab5aee6bd8d4",
+      "name": "Office Desk Light",
+      "type": "light",
+      "upc": "012345678907",
+      "defaultValue": {
+        "on": false,
+        "brightness": 100
+      },
+      "value": {
+        "on": true,
+        "brightness": 100
+      },
+      "x": 80,
+      "y": 56.41,
+      "description": ""
+    },
+    {
+      "id": "c9530634-392d-4cce-a3f1-7f13b50415c1",
+      "roomId": "7541854e-8bc6-48a2-a718-71f9980ff585",
+      "name": "Bathroom Light",
+      "type": "light",
+      "upc": "012345678960",
+      "defaultValue": {
+        "on": false,
+        "brightness": 100
+      },
+      "value": {
+        "on": false,
+        "brightness": 100
+      },
+      "x": 40,
+      "y": 20,
+      "description": ""
+    },
+    {
+      "id": "5cc385ad-5995-41fd-b93d-a54087e3c4a1",
+      "roomId": "f5052274-4a47-43f8-bdec-8779bded1e3b",
+      "name": "Bedroom #1 Light",
+      "type": "light",
+      "upc": "012345678973",
+      "defaultValue": {
+        "on": false,
+        "brightness": 100
+      },
+      "value": {
+        "on": false,
+        "brightness": 100
+      },
+      "x": 72.22,
+      "y": 44.9,
+      "description": ""
+    },
+    {
+      "id": "f2f86c53-cccb-4e8e-b059-f939ecc87893",
+      "roomId": "e45ff2e8-436d-49d6-aca2-dc847029b5bf",
+      "name": "Bedroom #2 Light",
+      "type": "light",
+      "upc": "012345678983",
+      "defaultValue": {
+        "on": false,
+        "brightness": 100
+      },
+      "value": {
+        "on": false,
+        "brightness": 100
+      },
+      "x": 71.79,
+      "y": 45.62,
+      "description": ""
+    },
+    {
+      "id": "dbdc2f21-6063-4742-8769-6c8a8bba29f7",
+      "roomId": "f5052274-4a47-43f8-bdec-8779bded1e3b",
+      "name": "Bedroom 1# LED light",
+      "type": "light",
+      "upc": "01234578984",
+      "defaultValue": {
+        "on": false,
+        "brightness": 100
+      },
+      "value": {
+        "on": false,
+        "brightness": 100
+      },
+      "x": 5.34,
+      "y": 26.2,
+      "description": ""
+    },
+    {
+      "id": "3a086762-80a8-4bad-9b4c-517fcb7062eb",
+      "roomId": "626e604e-49d2-4dfc-8231-ad300c31f224",
+      "name": "Livingroom Heater",
+      "type": "heating",
+      "upc": "012345678901",
+      "defaultValue": {
+        "temperature": 16
+      },
+      "value": {
+        "temperature": 16
+      },
+      "x": 12.6,
+      "y": 86.46,
+      "description": ""
+    },
+    {
+      "id": "fa16ba97-fc82-4435-9a72-4c89ab317101",
+      "roomId": "626e604e-49d2-4dfc-8231-ad300c31f224",
+      "name": "Livingroom Stereo",
+      "type": "audio",
+      "upc": "012345678901",
+      "defaultValue": {
+        "playlist": "",
+        "volume": 0
+      },
+      "value": {
+        "playlist": "",
+        "volume": 0
+      },
+      "x": 24.11,
+      "y": 7.72,
+      "description": ""
+    },
+    {
+      "id": "02708ae7-c380-4ec8-9bd7-cec9f96975d7",
+      "roomId": "b7f453d3-c393-4476-966e-e2e46200a997",
+      "name": "Kitchen Heater",
+      "type": "heating",
+      "upc": "012345678901",
+      "defaultValue": {
+        "temperature": 16
+      },
+      "value": {
+        "temperature": 16
+      },
+      "x": 7.93,
+      "y": 45.83,
+      "description": ""
+    },
+    {
+      "id": "829c2205-c98b-4fa1-847e-90af9c1ff4e8",
+      "roomId": "b7f453d3-c393-4476-966e-e2e46200a997",
+      "name": "Kitchen Stereo",
+      "type": "audio",
+      "upc": "012345678901",
+      "defaultValue": {
+        "playlist": "",
+        "volume": 0
+      },
+      "value": {
+        "playlist": "",
+        "volume": 0
+      },
+      "x": 20.87,
+      "y": 5.56,
+      "description": ""
+    },
+    {
+      "id": "2a22c5fc-a948-4415-8a57-086881ac6276",
+      "roomId": "beed3977-604f-41c4-89de-594761eb716c",
+      "name": "Toilet Heating",
+      "type": "heating",
+      "upc": "012345678901",
+      "defaultValue": {
+        "temperature": 16
+      },
+      "value": {
+        "temperature": 16
+      },
+      "x": 45,
+      "y": 78.7,
+      "description": ""
+    },
+    {
+      "id": "dcfa2b84-4118-4ddd-9b33-dd14159077bb",
+      "roomId": "f5052274-4a47-43f8-bdec-8779bded1e3b",
+      "name": "Bedroom #1 Heating",
+      "type": "heating",
+      "upc": "012345678901",
+      "defaultValue": {
+        "temperature": 16
+      },
+      "value": {
+        "temperature": 16
+      },
+      "x": 22.17,
+      "y": 76.54,
+      "description": ""
+    },
+    {
+      "id": "ba9ebaa3-3376-46cb-96a9-52e6fbf08182",
+      "roomId": "f5052274-4a47-43f8-bdec-8779bded1e3b",
+      "name": "Bedroom #1 Jukebox",
+      "type": "audio",
+      "upc": "012345678901",
+      "defaultValue": {
+        "playlist": "",
+        "volume": 0
+      },
+      "value": {
+        "playlist": "",
+        "volume": 0
+      },
+      "x": 56.69,
+      "y": 77.26,
+      "description": ""
+    },
+    {
+      "id": "92af90da-0a40-4e49-bd32-4cea64a60894",
+      "roomId": "e45ff2e8-436d-49d6-aca2-dc847029b5bf",
+      "name": "Bedroom #2 Heating",
+      "type": "heating",
+      "upc": "012345678901",
+      "defaultValue": {
+        "temperature": 16
+      },
+      "value": {
+        "temperature": 16
+      },
+      "x": 19.15,
+      "y": 77.26,
+      "description": ""
+    },
+    {
+      "id": "89d53943-0713-468e-8826-79d16453c78a",
+      "roomId": "7541854e-8bc6-48a2-a718-71f9980ff585",
+      "name": "Shower Speakers",
+      "type": "audio",
+      "upc": "012345678901",
+      "defaultValue": {
+        "playlist": "",
+        "volume": 0
+      },
+      "value": {
+        "playlist": "",
+        "volume": 0
+      },
+      "x": 80.56,
+      "y": 81.58,
+      "description": ""
+    },
+    {
+      "id": "64b4e9c0-30ad-4e6c-ac2f-7bbc65e3ba7c",
+      "roomId": "7541854e-8bc6-48a2-a718-71f9980ff585",
+      "name": "Bathroom Heater",
+      "type": "heating",
+      "upc": "012345678901",
+      "defaultValue": {
+        "temperature": 16
+      },
+      "value": {
+        "temperature": 16
+      },
+      "x": 20.87,
+      "y": 80.14,
+      "description": ""
+    },
+    {
+      "id": "7749a693-e6be-4c1b-a44b-0f0b590a088a",
+      "roomId": "31560414-ff32-4d2f-8331-ab5aee6bd8d4",
+      "name": "Office JukeBox",
+      "type": "audio",
+      "upc": "012345678901",
+      "defaultValue": {
+        "playlist": "",
+        "volume": 0
+      },
+      "value": {
+        "playlist": "",
+        "volume": 0
+      },
+      "x": 48.2,
+      "y": 77.98,
+      "description": ""
+    },
+    {
+      "id": "c0f990c8-9f89-486e-b208-f7e2918fa441",
+      "roomId": "31560414-ff32-4d2f-8331-ab5aee6bd8d4",
+      "name": "Office Heater",
+      "type": "heating",
+      "upc": "012345678901",
+      "defaultValue": {
+        "temperature": 16
+      },
+      "value": {
+        "temperature": 16
+      },
+      "x": 14.4,
+      "y": 15.41,
       "description": ""
     }
   ],
   "scenes": [
     {
-      "id": "2b85e9f2-10b6-4ae0-b894-b7fc33666df0",
-      "name": "Movie Night",
-      "description": "",
-      "image": "",
+      "id": "3d5e8aa0-8c93-4792-8653-40c42c1f80e0",
+      "name": "Activate All Light",
+      "description": "Turns on all lights in the house",
+      "image": "https://cdn.thewirecutter.com/wp-content/media/2024/09/bedsidelamps-2048px-04904-2x1-1.jpg?width=2048&quality=75&crop=2:1&auto=webp",
       "controls": [
         {
-          "controlId": "2bb470e5-bd46-4834-b5f8-140af03cb724",
+          "controlId": "70b54dbd-1eba-49c7-80fe-d10e08722563",
           "type": "light",
           "value": {
             "on": true,
-            "brightness": 8
+            "brightness": 100
           }
         },
         {
-          "controlId": "083be3bf-85a5-4e82-81da-1a3d293cf118",
+          "controlId": "5577cc69-7e83-4cfb-94b1-d1c26e2bdb21",
           "type": "light",
           "value": {
             "on": true,
-            "brightness": 11
+            "brightness": 100
           }
         },
         {
-          "controlId": "1a50536e-5bcb-411d-beca-c68c2e0d9672",
-          "type": "lock",
+          "controlId": "82244ae3-0744-4dc1-9524-170c5aa36ea2",
+          "type": "light",
           "value": {
-            "locked": true
+            "on": true,
+            "brightness": 100
           }
         },
         {
-          "controlId": "f58e30fb-aa8c-4342-9869-461c918db966",
-          "type": "heating",
+          "controlId": "85967bd6-d1e0-4e1e-86f1-53aac58d8bb2",
+          "type": "light",
           "value": {
-            "temperature": 25
+            "on": true,
+            "brightness": 100
           }
         },
         {
-          "controlId": "cf477867-6afb-43b3-8c94-fb5d6da6ce8d",
-          "type": "audio",
+          "controlId": "6d1c2ff7-8bfa-4a23-b519-0ccd2ea484d6",
+          "type": "light",
           "value": {
-            "playlist": "Pop",
-            "volume": 79
+            "on": true,
+            "brightness": 100
+          }
+        },
+        {
+          "controlId": "9394c555-fd7d-491b-a8c0-f5d2cc33f807",
+          "type": "light",
+          "value": {
+            "on": true,
+            "brightness": 100
+          }
+        },
+        {
+          "controlId": "9ee4ad2a-7fd8-41af-b803-bb0cd0ec1788",
+          "type": "light",
+          "value": {
+            "on": true,
+            "brightness": 100
+          }
+        },
+        {
+          "controlId": "f18a9466-5b93-4536-afb2-baae80dcf514",
+          "type": "light",
+          "value": {
+            "on": true,
+            "brightness": 100
+          }
+        },
+        {
+          "controlId": "7010e811-9b44-4b47-80de-f30a5b0a8058",
+          "type": "light",
+          "value": {
+            "on": true,
+            "brightness": 100
+          }
+        },
+        {
+          "controlId": "a8c063a5-78d4-4102-a611-02cc14e0454a",
+          "type": "light",
+          "value": {
+            "on": true,
+            "brightness": 100
+          }
+        },
+        {
+          "controlId": "4115a7ba-3877-4b66-a1e2-85155dcb7aa6",
+          "type": "light",
+          "value": {
+            "on": true,
+            "brightness": 100
+          }
+        },
+        {
+          "controlId": "4c974291-9294-4c2b-8166-e015b58766b1",
+          "type": "light",
+          "value": {
+            "on": true,
+            "brightness": 100
+          }
+        },
+        {
+          "controlId": "ea3e8d77-05c6-4ad5-892c-795c27154011",
+          "type": "light",
+          "value": {
+            "on": true,
+            "brightness": 100
+          }
+        },
+        {
+          "controlId": "c9530634-392d-4cce-a3f1-7f13b50415c1",
+          "type": "light",
+          "value": {
+            "on": true,
+            "brightness": 100
+          }
+        },
+        {
+          "controlId": "5cc385ad-5995-41fd-b93d-a54087e3c4a1",
+          "type": "light",
+          "value": {
+            "on": true,
+            "brightness": 100
+          }
+        },
+        {
+          "controlId": "f2f86c53-cccb-4e8e-b059-f939ecc87893",
+          "type": "light",
+          "value": {
+            "on": true,
+            "brightness": 100
+          }
+        },
+        {
+          "controlId": "dbdc2f21-6063-4742-8769-6c8a8bba29f7",
+          "type": "light",
+          "value": {
+            "on": true,
+            "brightness": 100
           }
         }
       ],
@@ -338,22 +892,271 @@
       "isGlobal": true
     },
     {
-      "id": "4386174d-3993-44bf-a787-292bbcc15289",
-      "name": "Test scene",
-      "description": "",
-      "image": "",
-      "controls": [],
+      "id": "0c9d448e-3cf6-4279-8387-2ae7130ac082",
+      "name": "Going Dark",
+      "description": "Turns off all lights in the house",
+      "image": "https://www.bhg.com/thmb/x_eO0IrF1t6pcPa3K7JgDfC3ngM=/4000x0/filters:no_upscale():strip_icc()/BHG-Table-Lamp-Getting-Turned-Off-GettyImages-1490912112-f944a70947e74965ac66972bf310c324.jpg",
+      "controls": [
+        {
+          "controlId": "5577cc69-7e83-4cfb-94b1-d1c26e2bdb21",
+          "type": "light",
+          "value": {
+            "on": false,
+            "brightness": 0
+          }
+        },
+        {
+          "controlId": "70b54dbd-1eba-49c7-80fe-d10e08722563",
+          "type": "light",
+          "value": {
+            "on": false,
+            "brightness": 0
+          }
+        },
+        {
+          "controlId": "82244ae3-0744-4dc1-9524-170c5aa36ea2",
+          "type": "light",
+          "value": {
+            "on": false,
+            "brightness": 0
+          }
+        },
+        {
+          "controlId": "85967bd6-d1e0-4e1e-86f1-53aac58d8bb2",
+          "type": "light",
+          "value": {
+            "on": false,
+            "brightness": 0
+          }
+        },
+        {
+          "controlId": "6d1c2ff7-8bfa-4a23-b519-0ccd2ea484d6",
+          "type": "light",
+          "value": {
+            "on": false,
+            "brightness": 0
+          }
+        },
+        {
+          "controlId": "9394c555-fd7d-491b-a8c0-f5d2cc33f807",
+          "type": "light",
+          "value": {
+            "on": false,
+            "brightness": 0
+          }
+        },
+        {
+          "controlId": "9ee4ad2a-7fd8-41af-b803-bb0cd0ec1788",
+          "type": "light",
+          "value": {
+            "on": false,
+            "brightness": 0
+          }
+        },
+        {
+          "controlId": "f18a9466-5b93-4536-afb2-baae80dcf514",
+          "type": "light",
+          "value": {
+            "on": false,
+            "brightness": 0
+          }
+        },
+        {
+          "controlId": "7010e811-9b44-4b47-80de-f30a5b0a8058",
+          "type": "light",
+          "value": {
+            "on": false,
+            "brightness": 0
+          }
+        },
+        {
+          "controlId": "a8c063a5-78d4-4102-a611-02cc14e0454a",
+          "type": "light",
+          "value": {
+            "on": false,
+            "brightness": 0
+          }
+        },
+        {
+          "controlId": "4115a7ba-3877-4b66-a1e2-85155dcb7aa6",
+          "type": "light",
+          "value": {
+            "on": false,
+            "brightness": 0
+          }
+        },
+        {
+          "controlId": "4c974291-9294-4c2b-8166-e015b58766b1",
+          "type": "light",
+          "value": {
+            "on": false,
+            "brightness": 0
+          }
+        },
+        {
+          "controlId": "ea3e8d77-05c6-4ad5-892c-795c27154011",
+          "type": "light",
+          "value": {
+            "on": false,
+            "brightness": 0
+          }
+        },
+        {
+          "controlId": "c9530634-392d-4cce-a3f1-7f13b50415c1",
+          "type": "light",
+          "value": {
+            "on": false,
+            "brightness": 0
+          }
+        },
+        {
+          "controlId": "5cc385ad-5995-41fd-b93d-a54087e3c4a1",
+          "type": "light",
+          "value": {
+            "on": false,
+            "brightness": 0
+          }
+        },
+        {
+          "controlId": "f2f86c53-cccb-4e8e-b059-f939ecc87893",
+          "type": "light",
+          "value": {
+            "on": false,
+            "brightness": 0
+          }
+        },
+        {
+          "controlId": "dbdc2f21-6063-4742-8769-6c8a8bba29f7",
+          "type": "light",
+          "value": {
+            "on": false,
+            "brightness": 0
+          }
+        }
+      ],
       "isActive": false,
       "isGlobal": true
+    },
+    {
+      "id": "a9ea3bd2-d8fe-4607-b570-78ddb79fe3e8",
+      "name": "Rise And Shine",
+      "description": "Gently Wakes you up",
+      "image": "https://i0.wp.com/digital-photography-school.com/wp-content/uploads/2022/08/sunrise-photography-tips-1001-1.jpg?fit=1500%2C1000&ssl=1",
+      "controls": [
+        {
+          "controlId": "ba9ebaa3-3376-46cb-96a9-52e6fbf08182",
+          "type": "audio",
+          "value": {
+            "playlist": "Jazz",
+            "volume": 20
+          }
+        },
+        {
+          "controlId": "dcfa2b84-4118-4ddd-9b33-dd14159077bb",
+          "type": "heating",
+          "value": {
+            "temperature": 20
+          }
+        },
+        {
+          "controlId": "92af90da-0a40-4e49-bd32-4cea64a60894",
+          "type": "heating",
+          "value": {
+            "temperature": 20
+          }
+        },
+        {
+          "controlId": "5cc385ad-5995-41fd-b93d-a54087e3c4a1",
+          "type": "light",
+          "value": {
+            "on": true,
+            "brightness": 20
+          }
+        },
+        {
+          "controlId": "f2f86c53-cccb-4e8e-b059-f939ecc87893",
+          "type": "light",
+          "value": {
+            "on": true,
+            "brightness": 20
+          }
+        },
+        {
+          "controlId": "dbdc2f21-6063-4742-8769-6c8a8bba29f7",
+          "type": "light",
+          "value": {
+            "on": true,
+            "brightness": 20
+          }
+        }
+      ],
+      "isActive": false,
+      "isGlobal": true
+    },
+    {
+      "id": "c2c2a8d1-6e40-4439-8fb3-e917ae823f46",
+      "name": "Movie Night",
+      "description": "Perfect for having movie nights ;)",
+      "image": "https://hips.hearstapps.com/hmg-prod/images/movie-night-ideas-1608824743.jpg?crop=1.00xw:0.752xh;0,0.209xh&resize=640:*",
+      "controls": [
+        {
+          "controlId": "3a086762-80a8-4bad-9b4c-517fcb7062eb",
+          "type": "heating",
+          "value": {
+            "temperature": 18
+          }
+        },
+        {
+          "controlId": "fa16ba97-fc82-4435-9a72-4c89ab317101",
+          "type": "audio",
+          "value": {
+            "playlist": "",
+            "volume": 100
+          }
+        },
+        {
+          "controlId": "82244ae3-0744-4dc1-9524-170c5aa36ea2",
+          "type": "light",
+          "value": {
+            "on": true,
+            "brightness": 10
+          }
+        },
+        {
+          "controlId": "85967bd6-d1e0-4e1e-86f1-53aac58d8bb2",
+          "type": "light",
+          "value": {
+            "on": true,
+            "brightness": 10
+          }
+        },
+        {
+          "controlId": "6d1c2ff7-8bfa-4a23-b519-0ccd2ea484d6",
+          "type": "light",
+          "value": {
+            "on": true,
+            "brightness": 10
+          }
+        },
+        {
+          "controlId": "51c80375-fef3-4869-bb2f-26ad6e9d02b4",
+          "type": "lock",
+          "value": {
+            "locked": true
+          }
+        }
+      ],
+      "isActive": false,
+      "isGlobal": false
     }
   ],
   "timeSlots": [
     {
-      "id": "a04ab4cb-af50-436d-abf5-7d2005c6c819",
-      "name": "Movie Night Time ",
-      "sceneId": "2b85e9f2-10b6-4ae0-b894-b7fc33666df0",
-      "start": "18:31",
-      "end": "19:00"
+      "id": "90f9f4ff-90fd-4726-8914-5d0901253bbb",
+      "name": "GoodMorning!",
+      "sceneId": "a9ea3bd2-d8fe-4607-b570-78ddb79fe3e8",
+      "start": "08:00",
+      "end": "09:30"
     }
   ]
 }
