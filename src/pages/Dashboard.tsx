@@ -57,14 +57,12 @@ async function checkAndApplyTimeSlots(
     if (timeSlotToActivate) {
         const sceneToActivate = scenes.find(s => s.id === timeSlotToActivate.sceneId);
         if (sceneToActivate && !sceneToActivate.isActive) {
-            console.log("Activating scene from timeslot:", sceneToActivate.name);
             activateScene(sceneToActivate);
         }
     } else{
         if(timeSlotToDeactivate){
             const sceneToDeActivate = scenes.find(s => s.id === timeSlotToDeactivate.sceneId);
             if (sceneToDeActivate && sceneToDeActivate.isActive) {
-                console.log("Deactivating scene from timeslot:", sceneToDeActivate.name);
                 deactivateScene(sceneToDeActivate);
             }
         }
@@ -83,7 +81,6 @@ export function Dashboard({showTitle, setTitle}: DashboardProps) {
 
     useEffect(() => {
         const interval = setInterval(() => {
-            console.log("Checken timeslots")
             checkAndApplyTimeSlots(
                 timeSlots,
                 scenes,
