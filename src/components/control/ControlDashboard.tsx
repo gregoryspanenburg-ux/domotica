@@ -11,11 +11,9 @@ interface ControlDashboardProps {
 
 export function ControlDashboard({controls}: ControlDashboardProps) {
     const {floors} = useFloors()
-
     const [showSelectedRoom, setSelectedRoom] = useState("")
 
     const controlsToDisplay = showSelectedRoom !== "" ? controls.filter(control => control.roomId === showSelectedRoom) : controls;
-
 
     return (
         <div className="w-full h-[calc(100vh-10rem)]">

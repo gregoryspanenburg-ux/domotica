@@ -5,11 +5,7 @@ interface SceneCardDetailsProps{
 }
 
 export function SceneCardDetails({sceneId}: SceneCardDetailsProps){
-
     const {scene} = useScene(sceneId);
-
-
-
 
     return (<>
         <img

@@ -131,7 +131,7 @@ export function TimeSlotForm({ closeForm, timeSlot, scenes }: TimeSlotFormProps)
                     name="name"
                     render={({ field }) => (
                         <FormItem>
-                            <FormLabel>Time Slot Name</FormLabel>
+                            <FormLabel>Time Slot Name*</FormLabel>
                             <FormControl>
                                 <Input placeholder="e.g. Morning Lights" {...field} />
                             </FormControl>
@@ -146,7 +146,7 @@ export function TimeSlotForm({ closeForm, timeSlot, scenes }: TimeSlotFormProps)
                     name="sceneId"
                     render={({ field }) => (
                         <FormItem>
-                            <FormLabel>Scene</FormLabel>
+                            <FormLabel>Scene*</FormLabel>
                             <FormControl>
                                 <NativeSelect
                                     {...field}
@@ -172,7 +172,7 @@ export function TimeSlotForm({ closeForm, timeSlot, scenes }: TimeSlotFormProps)
                     name="start"
                     render={({ field }) => (
                         <FormItem>
-                            <FormLabel>Start Time</FormLabel>
+                            <FormLabel>Start Time*</FormLabel>
                             <FormControl>
                                 <Input type="time" {...field} />
                             </FormControl>
@@ -187,7 +187,7 @@ export function TimeSlotForm({ closeForm, timeSlot, scenes }: TimeSlotFormProps)
                     name="end"
                     render={({ field }) => (
                         <FormItem>
-                            <FormLabel>End Time</FormLabel>
+                            <FormLabel>End Time*</FormLabel>
                             <FormControl>
                                 <Input type="time" {...field} />
                             </FormControl>

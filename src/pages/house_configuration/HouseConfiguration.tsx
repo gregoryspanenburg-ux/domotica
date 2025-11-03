@@ -59,12 +59,12 @@ export function HouseConfiguration({setTitle}: HouseConfigurationProps){
 
             {activeFloor && (
                 <div className="flex-1 w-full flex flex-col lg:flex-row gap-6 pt-5">
-                    <div className="sm-flex-0 lg:flex-[2] card-container h-[600px] lg:h-auto">
+                    <div className="sm-flex-0 lg:flex-[2] bg-[var(--card)] p-6 rounded-md h-[600px] lg:h-auto">
                         <FloorPlan floor={activeFloor} />
                     </div>
 
 
-                    <div className="flex-1 card-container">
+                    <div className="flex-1 bg-[var(--card)] p-6 rounded-md">
                         <Tabs defaultValue="floor">
                             <TabsList className="mb-2 flex flex-wrap">
                                 <TabsTrigger value="floor">Floor layout</TabsTrigger>

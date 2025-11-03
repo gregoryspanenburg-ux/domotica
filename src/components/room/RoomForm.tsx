@@ -132,7 +132,7 @@ export default function RoomForm({ showForm , setSelectedRoom,floor, room}: Room
                     name="roomName"
                     render={({ field }) => (
                         <FormItem>
-                            <FormLabel>Room Name</FormLabel>
+                            <FormLabel>Room Name*</FormLabel>
                             <FormControl>
                                 <Input placeholder="e.g. Living Room" {...field} className="placeholder-gray-400" />
                             </FormControl>
@@ -151,7 +151,7 @@ export default function RoomForm({ showForm , setSelectedRoom,floor, room}: Room
                             name="width"
                             render={({ field }) => (
                                 <FormItem>
-                                    <FormLabel>Width</FormLabel>
+                                    <FormLabel>Width*</FormLabel>
                                     <FormControl>
                                         <Input
                                             type="number"
@@ -175,7 +175,7 @@ export default function RoomForm({ showForm , setSelectedRoom,floor, room}: Room
                             name="height"
                             render={({ field }) => (
                                 <FormItem>
-                                    <FormLabel>Length</FormLabel>
+                                    <FormLabel>Length*</FormLabel>
                                     <FormControl>
                                         <Input
                                             type="number"
@@ -202,7 +202,7 @@ export default function RoomForm({ showForm , setSelectedRoom,floor, room}: Room
                             name="x_position"
                             render={({ field }) => (
                                 <FormItem>
-                                    <FormLabel>X Position</FormLabel>
+                                    <FormLabel>X Position*</FormLabel>
                                     <FormControl>
                                         <Input
                                             type="number"
@@ -226,7 +226,7 @@ export default function RoomForm({ showForm , setSelectedRoom,floor, room}: Room
                             name="y_position"
                             render={({ field }) => (
                                 <FormItem>
-                                    <FormLabel>Y Position</FormLabel>
+                                    <FormLabel>Y Position*</FormLabel>
                                     <FormControl>
                                         <Input
                                             type="number"

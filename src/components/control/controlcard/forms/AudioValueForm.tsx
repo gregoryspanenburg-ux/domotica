@@ -38,7 +38,6 @@ export function AudioValueForm({ control }: AudioValueFormProps) {
 
     return (
         <form className="space-y-4">
-            {/* Playlist select */}
             <div className="flex flex-col">
                 <label className="font-medium mb-1">Playlist</label>
                 <NativeSelect
@@ -57,7 +56,6 @@ export function AudioValueForm({ control }: AudioValueFormProps) {
                 </NativeSelect>
             </div>
 
-            {/* Volume slider */}
             <div className="flex flex-col">
                 <label className="font-medium mb-1">Volume ({volume}%)</label>
                 <Slider

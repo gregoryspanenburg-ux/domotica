@@ -82,10 +82,10 @@ export default function FloorForm({showForm}: FloorFormProps) {
                     name="floorName"
                     render={({field}) => (
                         <FormItem>
-                            <FormLabel>HouseConfiguration name</FormLabel>
+                            <FormLabel>Floor name*</FormLabel>
                             <FormControl>
                                 <Input
-                                    placeholder="e.g. Ground HouseConfiguration"
+                                    placeholder="e.g. Livingroom"
                                     {...field}
                                     className="placeholder-gray-400"
                                 />
@@ -105,7 +105,7 @@ export default function FloorForm({showForm}: FloorFormProps) {
                             name="width"
                             render={({field}) => (
                                 <FormItem>
-                                    <FormLabel>Width</FormLabel>
+                                    <FormLabel>Width*</FormLabel>
                                     <FormControl>
                                         <Input
                                             type="number"
@@ -129,7 +129,7 @@ export default function FloorForm({showForm}: FloorFormProps) {
                             name="height"
                             render={({field}) => (
                                 <FormItem>
-                                    <FormLabel>Length</FormLabel>
+                                    <FormLabel>Length*</FormLabel>
                                     <FormControl>
                                         <Input
                                             type="number"
@@ -156,7 +156,7 @@ export default function FloorForm({showForm}: FloorFormProps) {
                             name="x_position"
                             render={({field}) => (
                                 <FormItem>
-                                    <FormLabel>X Position</FormLabel>
+                                    <FormLabel>X Position*</FormLabel>
                                     <FormControl>
                                         <Input
                                             type="number"
@@ -180,7 +180,7 @@ export default function FloorForm({showForm}: FloorFormProps) {
                             name="y_position"
                             render={({field}) => (
                                 <FormItem>
-                                    <FormLabel>Y Position</FormLabel>
+                                    <FormLabel>Y Position*</FormLabel>
                                     <FormControl>
                                         <Input
                                             type="number"

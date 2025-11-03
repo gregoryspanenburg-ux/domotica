@@ -39,7 +39,7 @@ export function LockValueForm({ control }: LockValueFormProps) {
                     checked={locked}
                     onCheckedChange={(checked) => {
                         setValue("locked", checked)
-                        handleSubmit() // live update
+                        handleSubmit()
                     }}
                 />
             </div>

@@ -13,8 +13,6 @@ export function DashboardMain({ setTitle }: DashBoardMainProps) {
         setTitle("Welcome to Domotica!");
     }, [setTitle]);
 
-
-
     return (
         <div className="flex flex-col items-center justify-center py-16 px-6 space-y-12">
             <div className="text-center">

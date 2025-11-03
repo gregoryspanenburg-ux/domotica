@@ -109,7 +109,6 @@ export function SceneControlForm({ scene, closeForm }: SceneControlFormProps) {
                                     isSelected && "ring-1 ring-primary/40"
                                 )}
                             >
-                                {/* Header met icon, naam en switch */}
                                 <div className="flex justify-between items-center">
                                     <div className="flex items-center gap-2 text-sm font-medium">
                                         {renderIcon(control.type)}
@@ -137,10 +136,8 @@ export function SceneControlForm({ scene, closeForm }: SceneControlFormProps) {
                                     />
                                 </div>
 
-                                {/* UI voor geselecteerde controls */}
                                 {isSelected && (
                                     <div className="mt-3 grid gap-3 transition-all duration-300">
-                                        {/* Light */}
                                         {control.type === "light" && (
                                             <>
                                                 <div className="flex justify-between items-center">
@@ -172,7 +169,6 @@ export function SceneControlForm({ scene, closeForm }: SceneControlFormProps) {
                                             </>
                                         )}
 
-                                        {/* Heating */}
                                         {control.type === "heating" && (
                                             <div>
                                                 <label className="text-sm">
@@ -191,7 +187,6 @@ export function SceneControlForm({ scene, closeForm }: SceneControlFormProps) {
                                             </div>
                                         )}
 
-                                        {/* Lock */}
                                         {control.type === "lock" && (
                                             <div className="flex justify-between items-center">
                                                 <label className="text-sm">Locked</label>
@@ -206,7 +201,6 @@ export function SceneControlForm({ scene, closeForm }: SceneControlFormProps) {
                                             </div>
                                         )}
 
-                                        {/* Audio */}
                                         {control.type === "audio" && (
                                             <>
                                                 <div>

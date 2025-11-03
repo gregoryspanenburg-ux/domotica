@@ -200,7 +200,7 @@ export default function ControlForm({
                     name="name"
                     render={({field}) => (
                         <FormItem>
-                            <FormLabel>Control name</FormLabel>
+                            <FormLabel>Control name*</FormLabel>
                             <FormControl>
                                 <Input placeholder="e.g. Livingroom light" {...field} />
                             </FormControl>
@@ -216,7 +216,7 @@ export default function ControlForm({
                             name="upc"
                             render={({field}) => (
                                 <FormItem>
-                                    <FormLabel>UPC code</FormLabel>
+                                    <FormLabel>UPC code*</FormLabel>
                                     <FormControl>
                                         <Input placeholder="e.g. 012345678905" {...field} />
                                     </FormControl>
@@ -231,7 +231,7 @@ export default function ControlForm({
                             name="type"
                             render={({field}) => (
                                 <FormItem>
-                                    <FormLabel>Control type</FormLabel>
+                                    <FormLabel>Control type*</FormLabel>
                                     <FormControl>
                                         <NativeSelect
                                             value={field.value}
@@ -259,7 +259,7 @@ export default function ControlForm({
                             name="x"
                             render={({field}) => (
                                 <FormItem>
-                                    <FormLabel>X (%)</FormLabel>
+                                    <FormLabel>X (%)*</FormLabel>
                                     <FormControl>
                                         <Input
                                             type="number"
@@ -278,7 +278,7 @@ export default function ControlForm({
                             name="y"
                             render={({field}) => (
                                 <FormItem>
-                                    <FormLabel>Y (%)</FormLabel>
+                                    <FormLabel>Y (%)*</FormLabel>
                                     <FormControl>
                                         <Input
                                             type="number"
@@ -293,7 +293,6 @@ export default function ControlForm({
                     </div>
                 </div>
 
-                {/* Description */}
                 <FormField
                     control={form.control}
                     name="description"
@@ -312,7 +311,6 @@ export default function ControlForm({
                     )}
                 />
 
-                {/* Buttons */}
                 <div className="flex flex-wrap justify-end gap-3">
                     {!control && (
                         <Button

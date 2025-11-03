@@ -100,7 +100,7 @@ export function SceneForm({ closeForm, scene }: SceneFormProps) {
                     name="name"
                     render={({ field }) => (
                         <FormItem>
-                            <FormLabel>Scene Name</FormLabel>
+                            <FormLabel>Scene Name*</FormLabel>
                             <FormControl>
                                 <Input placeholder="e.g. Movie Night" {...field} />
                             </FormControl>
