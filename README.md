@@ -31,4 +31,4 @@ Lijst van alle functies die met succes zijn geïmplementeerd en getest:
 ## Onvoltooide / Geplande Functionaliteiten ❌
 Zaken die gepland zijn, in ontwikkeling zijn of nog niet zijn geïmplementeerd.
 
-Zoals vermeld bij `Uitdagingen & Prestaties` ben ik niet zeker of mijn oplossing echt gezien kan worden als polling.
+Zoals vermeld bij `Uitdagingen & Prestaties` ben ik niet zeker of mijn oplossing echt gezien kan worden als polling, vooral bij de tijdsloten.
