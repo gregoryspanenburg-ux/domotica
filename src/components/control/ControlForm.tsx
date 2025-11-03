@@ -1,24 +1,17 @@
-import { useForm } from "react-hook-form"
-import { zodResolver } from "@hookform/resolvers/zod"
-import { z } from "zod"
+import {useForm} from "react-hook-form"
+import {zodResolver} from "@hookform/resolvers/zod"
+import {z} from "zod"
 
-import { Button } from "@/components/ui/button"
-import {
-    Form,
-    FormControl,
-    FormField,
-    FormItem,
-    FormLabel,
-    FormMessage,
-} from "@/components/ui/form"
-import { Input } from "@/components/ui/input"
-import { NativeSelect, NativeSelectOption } from "@/components/ui/native-select.tsx"
-import { v4 as uuidv4 } from "uuid"
+import {Button} from "@/components/ui/button"
+import {Form, FormControl, FormField, FormItem, FormLabel, FormMessage,} from "@/components/ui/form"
+import {Input} from "@/components/ui/input"
+import {NativeSelect, NativeSelectOption} from "@/components/ui/native-select.tsx"
+import {v4 as uuidv4} from "uuid"
 
-import type { Control, ControlType, ControlValue } from "@/model/Control.ts"
+import type {Control, ControlType, ControlValue} from "@/model/Control.ts"
 import {useAddControl, useControlsOfRoom, useDeleteControl, useUpdateControl} from "@/hooks/useControls.ts"
-import { LoadingScreen } from "@/components/LoadingScreen.tsx"
-import { useEffect } from "react"
+import {LoadingScreen} from "@/components/LoadingScreen.tsx"
+import {useEffect} from "react"
 import {toast} from "sonner";
 
 const formSchema = z.object({
@@ -28,7 +21,17 @@ const formSchema = z.object({
     description: z.string().optional(),
     x: z.number().min(0).max(100),
     y: z.number().min(0).max(100),
-})
+}).refine(
+    (data) => {
+        if (data.type !== "lock") return true;
+        return ((data.y <= 10 || data.y >= 90) || (data.x <= 10 || data.x >= 90));
+    },
+    {
+        message:
+            "Lock controls have to be placed near a wall",
+        path: ["x"],
+    }
+)
 
 interface ControlFormProps {
     closeForm: () => void
@@ -47,9 +50,9 @@ export default function ControlForm({
                                         position_y,
                                         control,
                                     }: ControlFormProps) {
-    const { addControl, isPending, isError, error } = useAddControl()
-    const { updateControl } = useUpdateControl()
-    const { deletedControl } = useDeleteControl()
+    const {addControl, isPending, isError, error} = useAddControl()
+    const {updateControl} = useUpdateControl()
+    const {deletedControl} = useDeleteControl()
     const {controlsOfRoom} = useControlsOfRoom(roomId)
 
     const form = useForm<z.infer<typeof formSchema>>({
@@ -89,34 +92,34 @@ export default function ControlForm({
     function getControlValue(type: ControlType): ControlValue {
         switch (type) {
             case "light":
-                return { on: false, brightness: 100 }
+                return {on: false, brightness: 100}
             case "heating":
-                return { temperature: 20 }
+                return {temperature: 20}
             case "lock":
-                return { locked: true }
+                return {locked: true}
             case "audio":
-                return { playlist: "", volume: 50 }
+                return {playlist: "", volume: 50}
             default:
                 throw new Error("Unknown control type: " + type)
         }
     }
 
-    function controlAlreadyPresent(type : string){
+    function controlAlreadyPresent(type: string) {
         return (controlsOfRoom?.find(c => c.type === type) != null)
     }
 
-    function existingControlValidation(updatedControl: Control){
-        if(updatedControl.type === "heating"){
-            if(controlAlreadyPresent("heating")) {
-                toast.error( "Heating control already present",{
+    function existingControlValidation(updatedControl: Control) {
+        if (updatedControl.type === "heating") {
+            if (controlAlreadyPresent("heating")) {
+                toast.error("Heating control already present", {
                         description: "One room cannot have two heating controls at the same time",
                     }
                 )
                 return true;
             }
-        } else if(updatedControl.type === "audio"){
-            if(controlAlreadyPresent("audio")) {
-                toast.error( "Audio control already present",{
+        } else if (updatedControl.type === "audio") {
+            if (controlAlreadyPresent("audio")) {
+                toast.error("Audio control already present", {
                         description: "One room cannot have two audio controls at the same time",
                     }
                 )
@@ -141,7 +144,7 @@ export default function ControlForm({
                 y: values.y,
                 description: values.description,
             }
-            if(existingControlValidation(updatedControl)) return
+            if (existingControlValidation(updatedControl)) return
 
             updateControl(updatedControl)
             closeForm()
@@ -164,7 +167,7 @@ export default function ControlForm({
             description: values.description,
         }
 
-        if(existingControlValidation(newControl)) return
+        if (existingControlValidation(newControl)) return
 
         addControl(newControl)
         closeForm()
@@ -180,7 +183,7 @@ export default function ControlForm({
         closeConfig()
     }
 
-    if (isPending) return <LoadingScreen />
+    if (isPending) return <LoadingScreen/>
     if (isError) return <p>Error has occurred: {error?.message}</p>
 
     return (
@@ -192,13 +195,13 @@ export default function ControlForm({
                 <FormField
                     control={form.control}
                     name="name"
-                    render={({ field }) => (
+                    render={({field}) => (
                         <FormItem>
                             <FormLabel>Control name</FormLabel>
                             <FormControl>
                                 <Input placeholder="e.g. Livingroom light" {...field} />
                             </FormControl>
-                            <FormMessage />
+                            <FormMessage/>
                         </FormItem>
                     )}
                 />
@@ -208,13 +211,13 @@ export default function ControlForm({
                         <FormField
                             control={form.control}
                             name="upc"
-                            render={({ field }) => (
+                            render={({field}) => (
                                 <FormItem>
                                     <FormLabel>UPC code</FormLabel>
                                     <FormControl>
                                         <Input placeholder="e.g. 012345678905" {...field} />
                                     </FormControl>
-                                    <FormMessage />
+                                    <FormMessage/>
                                 </FormItem>
                             )}
                         />
@@ -223,7 +226,7 @@ export default function ControlForm({
                         <FormField
                             control={form.control}
                             name="type"
-                            render={({ field }) => (
+                            render={({field}) => (
                                 <FormItem>
                                     <FormLabel>Control type</FormLabel>
                                     <FormControl>
@@ -238,7 +241,7 @@ export default function ControlForm({
                                             <NativeSelectOption value="audio">Audio</NativeSelectOption>
                                         </NativeSelect>
                                     </FormControl>
-                                    <FormMessage />
+                                    <FormMessage/>
                                 </FormItem>
                             )}
                         />
@@ -251,7 +254,7 @@ export default function ControlForm({
                         <FormField
                             control={form.control}
                             name="x"
-                            render={({ field }) => (
+                            render={({field}) => (
                                 <FormItem>
                                     <FormLabel>X (%)</FormLabel>
                                     <FormControl>
@@ -261,7 +264,7 @@ export default function ControlForm({
                                             onChange={(e) => field.onChange(Number(e.target.value))}
                                         />
                                     </FormControl>
-                                    <FormMessage />
+                                    <FormMessage/>
                                 </FormItem>
                             )}
                         />
@@ -270,7 +273,7 @@ export default function ControlForm({
                         <FormField
                             control={form.control}
                             name="y"
-                            render={({ field }) => (
+                            render={({field}) => (
                                 <FormItem>
                                     <FormLabel>Y (%)</FormLabel>
                                     <FormControl>
@@ -280,7 +283,7 @@ export default function ControlForm({
                                             onChange={(e) => field.onChange(Number(e.target.value))}
                                         />
                                     </FormControl>
-                                    <FormMessage />
+                                    <FormMessage/>
                                 </FormItem>
                             )}
                         />
@@ -291,7 +294,7 @@ export default function ControlForm({
                 <FormField
                     control={form.control}
                     name="description"
-                    render={({ field }) => (
+                    render={({field}) => (
                         <FormItem>
                             <FormLabel>Description</FormLabel>
                             <FormControl>
@@ -301,7 +304,7 @@ export default function ControlForm({
                     className="w-full px-4 py-2 rounded-md border border-gray-300/50 bg-background text-sm focus:border-primary focus:ring-1 focus:ring-primary resize-none h-24 placeholder-gray-400"
                 />
                             </FormControl>
-                            <FormMessage />
+                            <FormMessage/>
                         </FormItem>
                     )}
                 />

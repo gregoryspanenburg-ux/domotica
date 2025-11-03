@@ -39,6 +39,22 @@
       "x": 57.26,
       "y": 17.57,
       "description": ""
+    },
+    {
+      "id": "ab95e96b-52f6-471d-8cb9-f2bd5f08f256",
+      "roomId": "51127130-ddd1-48fa-be3a-65973a0ae177",
+      "name": "Lock",
+      "type": "lock",
+      "upc": "615561156156",
+      "defaultValue": {
+        "locked": true
+      },
+      "value": {
+        "locked": true
+      },
+      "x": 0,
+      "y": 0,
+      "description": ""
     }
   ],
   "scenes": [

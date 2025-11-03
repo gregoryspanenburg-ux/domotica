@@ -27,7 +27,7 @@ export function ControlConfig({setSelectedRoom, activeFloor, activeRoom}: Contro
                     <ControlSelect controls={controlsOfRoom ? controlsOfRoom : new Array<Control>()} setSelectedControl={setSelectedControl}/>
                 }
                 { !activeRoom &&
-                    <p className="text-sm text-gray-500">To add a room, go to the Rooms tab.</p>
+                    <p className="text-xs text-gray-500">To add a room, go to the Rooms tab.</p>
                 }
             </div>
 
