@@ -180,6 +180,9 @@ export default function ControlForm({
     function removeControl() {
         if (!control) return
         deletedControl(control)
+        toast.success("Control deleted",{
+            description: `Control ${control.name} has been removed successfully!`,
+        })
         closeConfig()
     }
 

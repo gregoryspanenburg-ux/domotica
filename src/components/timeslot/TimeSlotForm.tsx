@@ -30,7 +30,13 @@ const timeSlotFormSchema = z.object({
     sceneId: z.string().min(1, "A scene must be selected"),
     start: z.string().regex(/^([01]\d|2[0-3]):([0-5]\d)$/, "Start must be HH:MM"),
     end: z.string().regex(/^([01]\d|2[0-3]):([0-5]\d)$/, "End must be HH:MM"),
-})
+}).refine(
+    (data) => data.end > data.start,
+    {
+        message: "End must be after start",
+        path: ["end"],
+    }
+);
 
 export type TimeSlotFormValues = z.infer<typeof timeSlotFormSchema>
 

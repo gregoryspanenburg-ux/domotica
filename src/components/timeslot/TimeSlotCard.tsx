@@ -4,6 +4,7 @@ import { useState } from "react";
 import { TimeSlotForm } from "@/components/timeslot/TimeSlotForm.tsx";
 import { useScenes } from "@/hooks/useScenes.ts";
 import {useDeleteTimeSlot} from "@/hooks/useTimeSlots.ts";
+import {toast} from "sonner";
 
 interface TimeSlotCardProps {
     timeSlot: TimeSlot;
@@ -36,7 +37,12 @@ export function TimeSlotCard({ timeSlot }: TimeSlotCardProps) {
                 <Button
                     variant="destructive"
                     size="sm"
-                    onClick={() => deleteTimeSlot(timeSlot)}
+                    onClick={() => {
+                        toast.success("Timeslot deleted",{
+                            description: `Timeslot ${timeSlot.name} has been deleted successfully!`
+                        })
+                        deleteTimeSlot(timeSlot)
+                    }}
                 >
                     Delete
                 </Button>

@@ -98,7 +98,7 @@ export default function RoomForm({ showForm , setSelectedRoom,floor, room}: Room
         updateFloor(updatedFloor!)
 
         toast.success("Rooms of floor updated!", {
-            description: `Rooms of flooor ${updatedFloor.name} have been updated successfully.`,
+            description: `Rooms of floor ${updatedFloor.name} have been updated successfully.`,
         })
 
         showForm(false)
