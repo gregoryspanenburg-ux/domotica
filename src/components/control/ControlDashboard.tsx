@@ -42,7 +42,7 @@ export function ControlDashboard({controls}: ControlDashboardProps) {
                         <p className="text-center text-gray-500 w-full col-span-full">Want to add a control? Head over to House Configuration and click on a floor plan.</p>
                     ) : (
                         controlsToDisplay?.map((control) => (
-                                <ControlCard control={control}/>
+                                <ControlCard key={control.id} control={control}/>
                             )
                         )
                     )}

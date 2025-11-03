@@ -56,7 +56,7 @@ export function FloorPlan({floor}: FloorPlanProps){
                 }}>
                     {
                         floor.rooms.map((room: Room) => (
-                            <RoomPlan room={room} onControlClick={() => {}}/>
+                            <RoomPlan key={room.id} room={room} onControlClick={() => {}}/>
                         ))
                     }
                 </div>

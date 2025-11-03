@@ -28,7 +28,7 @@ export function RoomPlan({ room, onControlClick }: RoomPlanProps) {
             {controls
                 ?.filter((c) => c.roomId === room.id)
                 .map((c) => (
-                    <Tooltip>
+                    <Tooltip key={c.id}>
                         <TooltipTrigger asChild>
                             <div
                                 key={c.id}

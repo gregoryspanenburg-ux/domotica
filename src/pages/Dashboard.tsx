@@ -15,6 +15,7 @@ import {useScenes} from "@/hooks/useScenes.ts";
 import type {TimeSlot} from "@/model/TimeSlot.ts";
 import type {Scene} from "@/model/Scene.ts";
 import {Toaster} from "sonner";
+import {DashboardMain} from "@/components/dashboard/DashboardMain.tsx";
 
 const routes = {
     houseConfiguration: "house_configuration",
@@ -81,7 +82,6 @@ export function Dashboard({showTitle, setTitle}: DashboardProps) {
     const {scenes} = useScenes();
 
     useEffect(() => {
-
         const interval = setInterval(() => {
             console.log("Checken timeslots")
             checkAndApplyTimeSlots(
@@ -121,6 +121,7 @@ export function Dashboard({showTitle, setTitle}: DashboardProps) {
                         <Route path={routes.scenes} element={<ScenesPage setTitle={setTitle}/>}/>
                         <Route path={routes.voice} element={<VoicePage setTitle={setTitle}/>}/>
                         <Route path={routes.timeslots} element={<TimeSlotsPage setTitle={setTitle}/>}/>
+                        <Route path="/" element={<DashboardMain setTitle={setTitle}/>} />
                     </Routes>
                 </main>
                 <Toaster/>

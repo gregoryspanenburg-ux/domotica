@@ -56,8 +56,6 @@ export function VoicePage({setTitle} : VoicePageProps) {
 
     })
 
-    setTitle("Voice Assistant")
-
     if (!browserSupportsSpeechRecognition) {
         return <span>Browser doesn't support speech recognition.</span>;
     }
