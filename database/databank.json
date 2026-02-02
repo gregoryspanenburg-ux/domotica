@@ -120,6 +120,26 @@
           "description": ""
         }
       ]
+    },
+    {
+      "id": "9cd48c32-0c9a-4a40-829e-d67e3b1d1b9d",
+      "name": "Story",
+      "width": 15,
+      "height": 6,
+      "x": 1,
+      "y": 0,
+      "description": "",
+      "rooms": [
+        {
+          "id": "abbb5e05-639e-46c2-ae89-ac59ea325d0b",
+          "name": "Badkamer",
+          "width": 6,
+          "height": 6,
+          "x": 0,
+          "y": 0,
+          "description": ""
+        }
+      ]
     }
   ],
   "controls": [
@@ -585,7 +605,7 @@
         "temperature": 16
       },
       "value": {
-        "temperature": 16
+        "temperature": 18
       },
       "x": 7.93,
       "y": 45.83,
@@ -635,7 +655,7 @@
         "temperature": 16
       },
       "value": {
-        "temperature": 16
+        "temperature": 20
       },
       "x": 22.17,
       "y": 76.54,
@@ -669,7 +689,7 @@
         "temperature": 16
       },
       "value": {
-        "temperature": 16
+        "temperature": 20
       },
       "x": 19.15,
       "y": 77.26,

@@ -1,23 +1,16 @@
-import { useForm } from "react-hook-form"
-import { zodResolver } from "@hookform/resolvers/zod"
-import { z } from "zod"
-import { Button } from "@/components/ui/button"
-import { Slider } from "@/components/ui/slider"
-import { Switch } from "@/components/ui/switch"
-import { NativeSelect, NativeSelectOption } from "@/components/ui/native-select"
-import { useControls } from "@/hooks/useControls"
-import { useUpdateScene } from "@/hooks/useScenes"
-import type { Scene } from "@/model/Scene"
-import type {
-    Control,
-    ControlValue,
-    LightValue,
-    HeatingValue,
-    LockValue,
-    AudioValue,
-} from "@/model/Control"
-import { cn } from "@/lib/utils"
-import { Lightbulb, Lock, Thermometer, Music } from "lucide-react"
+import {useForm} from "react-hook-form"
+import {zodResolver} from "@hookform/resolvers/zod"
+import {z} from "zod"
+import {Button} from "@/components/ui/button"
+import {Slider} from "@/components/ui/slider"
+import {Switch} from "@/components/ui/switch"
+import {NativeSelect, NativeSelectOption} from "@/components/ui/native-select"
+import {useControls} from "@/hooks/useControls"
+import {useUpdateScene} from "@/hooks/useScenes"
+import type {Scene} from "@/model/Scene"
+import type {AudioValue, Control, ControlValue, HeatingValue, LightValue, LockValue,} from "@/model/Control"
+import {cn} from "@/lib/utils"
+import {Lightbulb, Lock, Music, Thermometer} from "lucide-react"
 
 interface SceneControlFormProps {
     scene: Scene
@@ -36,15 +29,15 @@ const schema = z.object({
 
 type FormValues = z.infer<typeof schema>
 
-export function SceneControlForm({ scene, closeForm }: SceneControlFormProps) {
-    const { controls } = useControls()
-    const { updateScene } = useUpdateScene()
+export function SceneControlForm({scene, closeForm}: SceneControlFormProps) {
+    const {controls} = useControls()
+    const {updateScene} = useUpdateScene()
 
     const form = useForm<FormValues>({
         resolver: zodResolver(schema),
         defaultValues: {
             selectedControls: scene.controls.length
-                ? scene.controls.map((c) => ({ ...c }))
+                ? scene.controls.map((c) => ({...c}))
                 : [],
         },
     })
@@ -54,13 +47,13 @@ export function SceneControlForm({ scene, closeForm }: SceneControlFormProps) {
     function getDefaultValue(control: Control): ControlValue {
         switch (control.type) {
             case "light":
-                return { on: false, brightness: 100 } as LightValue
+                return {on: false, brightness: 100} as LightValue
             case "heating":
-                return { temperature: 16 } as HeatingValue
+                return {temperature: 16} as HeatingValue
             case "lock":
-                return { locked: true } as LockValue
+                return {locked: true} as LockValue
             case "audio":
-                return { playlist: "", volume: 0 } as AudioValue
+                return {playlist: "", volume: 0} as AudioValue
         }
     }
 
@@ -81,18 +74,19 @@ export function SceneControlForm({ scene, closeForm }: SceneControlFormProps) {
         const iconProps = "h-4 w-4 text-primary"
         switch (type) {
             case "light":
-                return <Lightbulb className={iconProps} />
+                return <Lightbulb className={iconProps}/>
             case "heating":
-                return <Thermometer className={iconProps} />
+                return <Thermometer className={iconProps}/>
             case "lock":
-                return <Lock className={iconProps} />
+                return <Lock className={iconProps}/>
             case "audio":
-                return <Music className={iconProps} />
+                return <Music className={iconProps}/>
         }
     }
 
     return (
-        <form onSubmit={form.handleSubmit(handleSubmit)} className="space-y-4 p-1 w-full  flex flex-col flex-1 overflow-hidden">
+        <form onSubmit={form.handleSubmit(handleSubmit)}
+              className="space-y-4 p-1 w-full  flex flex-col flex-1 overflow-hidden">
             <div className="rounded-lg border border-border bg-card p-2 flex-1 overflow-y-auto">
                 <div className="space-y-4">
                     {controls?.sort((c1, c2) => c1.type > c2.type ? 1 : -1).map((control) => {
@@ -124,7 +118,11 @@ export function SceneControlForm({ scene, closeForm }: SceneControlFormProps) {
                                             if (checked) {
                                                 form.setValue("selectedControls", [
                                                     ...current,
-                                                    { controlId: control.id, type: control.type, value: getDefaultValue(control) },
+                                                    {
+                                                        controlId: control.id,
+                                                        type: control.type,
+                                                        value: getDefaultValue(control)
+                                                    },
                                                 ])
                                             } else {
                                                 form.setValue(
@@ -146,7 +144,10 @@ export function SceneControlForm({ scene, closeForm }: SceneControlFormProps) {
                                                         checked={(controlValue as LightValue).on}
                                                         onCheckedChange={(val) => {
                                                             const updated = [...selectedControls]
-                                                            updated[idx].value = { ...(controlValue as LightValue), on: val }
+                                                            updated[idx].value = {
+                                                                ...(controlValue as LightValue),
+                                                                on: val
+                                                            }
                                                             form.setValue("selectedControls", updated)
                                                         }}
                                                     />
@@ -159,7 +160,10 @@ export function SceneControlForm({ scene, closeForm }: SceneControlFormProps) {
                                                         value={[(controlValue as LightValue).brightness]}
                                                         onValueChange={(val) => {
                                                             const updated = [...selectedControls]
-                                                            updated[idx].value = { ...(controlValue as LightValue), brightness: val[0] }
+                                                            updated[idx].value = {
+                                                                ...(controlValue as LightValue),
+                                                                brightness: val[0]
+                                                            }
                                                             form.setValue("selectedControls", updated)
                                                         }}
                                                         min={0}
@@ -178,7 +182,10 @@ export function SceneControlForm({ scene, closeForm }: SceneControlFormProps) {
                                                     value={[(controlValue as HeatingValue).temperature]}
                                                     onValueChange={(val) => {
                                                         const updated = [...selectedControls]
-                                                        updated[idx].value = { ...(controlValue as HeatingValue), temperature: val[0] }
+                                                        updated[idx].value = {
+                                                            ...(controlValue as HeatingValue),
+                                                            temperature: val[0]
+                                                        }
                                                         form.setValue("selectedControls", updated)
                                                     }}
                                                     min={10}
@@ -194,7 +201,10 @@ export function SceneControlForm({ scene, closeForm }: SceneControlFormProps) {
                                                     checked={(controlValue as LockValue).locked}
                                                     onCheckedChange={(val) => {
                                                         const updated = [...selectedControls]
-                                                        updated[idx].value = { ...(controlValue as LockValue), locked: val }
+                                                        updated[idx].value = {
+                                                            ...(controlValue as LockValue),
+                                                            locked: val
+                                                        }
                                                         form.setValue("selectedControls", updated)
                                                     }}
                                                 />
@@ -209,23 +219,31 @@ export function SceneControlForm({ scene, closeForm }: SceneControlFormProps) {
                                                         value={(controlValue as AudioValue).playlist}
                                                         onChange={(e) => {
                                                             const updated = [...selectedControls]
-                                                            updated[idx].value = { ...(controlValue as AudioValue), playlist: e.target.value }
+                                                            updated[idx].value = {
+                                                                ...(controlValue as AudioValue),
+                                                                playlist: e.target.value
+                                                            }
                                                             form.setValue("selectedControls", updated)
                                                         }}
                                                     >
                                                         <NativeSelectOption value="">None</NativeSelectOption>
                                                         {["Classic", "Rock", "Jazz", "Pop", "Hip-Hop"].map(pl => (
-                                                            <NativeSelectOption key={pl} value={pl}>{pl}</NativeSelectOption>
+                                                            <NativeSelectOption key={pl}
+                                                                                value={pl}>{pl}</NativeSelectOption>
                                                         ))}
                                                     </NativeSelect>
                                                 </div>
                                                 <div>
-                                                    <label className="text-sm">Volume: {(controlValue as AudioValue).volume}%</label>
+                                                    <label
+                                                        className="text-sm">Volume: {(controlValue as AudioValue).volume}%</label>
                                                     <Slider
                                                         value={[(controlValue as AudioValue).volume]}
                                                         onValueChange={(val) => {
                                                             const updated = [...selectedControls]
-                                                            updated[idx].value = { ...(controlValue as AudioValue), volume: val[0] }
+                                                            updated[idx].value = {
+                                                                ...(controlValue as AudioValue),
+                                                                volume: val[0]
+                                                            }
                                                             form.setValue("selectedControls", updated)
                                                         }}
                                                         min={0}

@@ -16,7 +16,7 @@ Lijst van alle functies die met succes zijn geïmplementeerd en getest:
 
 - [x] [US1] Verdiepingen beheren (CRUD) om een gebouw met meerdere verdiepingen te
   structureren.
-- [x] [US2] Kamers beheren (CRUD) om een grondplan (bovenaanzicht) per verdieping
+- [x] [US2] Kamers beheren (CRUD) om een grondplan (bovRenaanzicht) per verdieping
   aan te maken.
 - [x] [US3] Domotica controls beheren (CRUD) zodat deze beschikbaar zijn voor gebruikers.
 - [x] [US4] Globale scenes beheren (CRUD) zodat deze toegankelijk zijn voor alle gebruikers
